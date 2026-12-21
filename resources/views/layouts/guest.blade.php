@@ -21,7 +21,7 @@
                 <div class="flex items-center justify-between gap-3">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none">
                         <x-application-logo :subtitle="''" />
-                        <span class="inline-flex items-center rounded-full bg-[#E7F3EE] px-3 py-1 text-xs font-semibold text-[#006039] ring-1 ring-[#006039]/15">
+                        <span class="inline-flex items-center rounded-full bg-[#E6F5F6] px-3 py-1 text-xs font-semibold text-[#007D85] ring-1 ring-[#007D85]/15">
                             Admin
                         </span>
                     </a>
@@ -47,21 +47,33 @@
                         paused: false,
                         slides: [
                             {
+                                image: '{{ asset('images/watch-obsidian-shinobi.jpg') }}',
+                                badge: 'Naruto Collab · #001/500',
+                                title: 'Naruto Akatsuki Itachi — 40mm',
+                                subtitle: 'Dial obsidian bermotif awan Akatsuki & siluet Itachi dengan casing PVD baja 316L dan kaca safir.'
+                            },
+                            {
+                                image: '{{ asset('images/watch-kuromi-charm.jpg') }}',
+                                badge: 'Sanrio Collab · Limited',
+                                title: 'Kuromi Cheeky Charm — 36mm',
+                                subtitle: 'Kolaborasi resmi Kuromi dengan dial ungu-hitam ikonik, charm tengkorak pink, dan kaca safir.'
+                            },
+                            {
                                 image: '{{ asset('images/watch-crimson-crow.jpg') }}',
                                 badge: 'Limited Collab · #001/500',
-                                title: 'Karasu Crimson — Automatic',
+                                title: 'Karasu Crimson Sharingan — Auto',
                                 subtitle: 'Dial enamel merah tua bergaya katana dengan mesin otomatis Jepang 24-jewel dan kaca safir.'
                             },
                             {
                                 image: '{{ asset('images/watch-emerald-wave.jpg') }}',
-                                badge: 'Diver 200M · Ceramic Bezel',
-                                title: 'Suijin Emerald Wave — Diver',
+                                badge: 'Hashira Diver · 200M',
+                                title: 'Demon Slayer Emerald Hashira',
                                 subtitle: 'Ukiran ombak dial zamrud dengan bezel keramik bercahaya lume untuk ketangguhan harian.'
                             },
                             {
                                 image: '{{ asset('images/watch-indigo-mecha.jpg') }}',
-                                badge: 'Chronograph · Brushed Steel',
-                                title: 'Aegis Indigo Mecha — Chrono',
+                                badge: 'Eva Unit-01 · Chrono',
+                                title: 'Eva Unit-01 Indigo Mecha',
                                 subtitle: 'Kronograf presisi berinspirasi kokpit mecha dengan sub-dial berlapis dan tali baja 316L.'
                             }
                         ],
@@ -90,7 +102,7 @@
                     x-init="start()"
                     @mouseenter="paused = true"
                     @mouseleave="paused = false"
-                    class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[#E7F3EE] px-10 py-12"
+                    class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[32px] bg-[#E6F5F6] px-10 py-12"
                 >
                     <!-- Sweeping Diagonal SVG Ribbon Loop Behind Stage -->
                     <svg
@@ -103,28 +115,28 @@
                     >
                         <path
                             d="M-120 760C110 610 190 360 410 300C630 240 690 480 510 580C330 680 180 420 420 180C560 40 730 10 900 -40"
-                            stroke="#006039"
+                            stroke="#007D85"
                             stroke-opacity="0.11"
                             stroke-width="46"
                             stroke-linecap="round"
                         />
                         <path
                             d="M-80 820C140 660 220 410 440 350C660 290 730 520 550 620C380 715 240 460 470 220C600 85 750 45 920 0"
-                            stroke="#A37E2C"
+                            stroke="#009CA6"
                             stroke-opacity="0.14"
                             stroke-width="3"
                             stroke-dasharray="8 10"
                             stroke-linecap="round"
                         />
                         <circle cx="670" cy="145" r="78" fill="#FFFFFF" fill-opacity="0.35" />
-                        <circle cx="135" cy="740" r="96" fill="#006039" fill-opacity="0.06" />
+                        <circle cx="135" cy="740" r="96" fill="#007D85" fill-opacity="0.06" />
                     </svg>
 
                     <!-- Stage Wrapper with Overlapping Crisp Floating Stat Cards -->
                     <div class="relative z-10 w-full max-w-[460px]">
                         <!-- Top-Left Floating Stat Card -->
                         <div class="absolute -left-6 -top-7 z-20 flex items-center gap-3 rounded-2xl border-[1.5px] border-[#142023] bg-white/95 px-4 py-2.5 shadow-[2px_2px_0_#142023]">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7F3EE] text-[#006039]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F5F6] text-[#007D85]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <circle cx="12" cy="12" r="7"/>
                                     <polyline points="12 9 12 12 14.5 13.5"/>
@@ -138,7 +150,7 @@
                         </div>
 
                         <!-- Centered Organic White Stage -->
-                        <div class="relative overflow-hidden rounded-[28px] border-[1.5px] border-[#142023]/[0.12] bg-white p-4 shadow-xl shadow-[#006039]/10">
+                        <div class="relative overflow-hidden rounded-[28px] border-[1.5px] border-[#142023]/[0.12] bg-white p-4 shadow-xl shadow-[#007D85]/10">
                             <!-- Carousel Image Viewport -->
                             <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#142023]">
                                 <template x-for="(slide, index) in slides" :key="index">
@@ -159,7 +171,7 @@
                                         />
                                         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#142023]/65 via-[#142023]/15 to-transparent"></div>
                                         <span
-                                            class="absolute bottom-3 left-3 inline-flex items-center rounded-full border border-white/25 bg-[#142023]/80 px-3 py-1 font-mono text-[11px] font-semibold text-[#E5C77B] backdrop-blur-sm"
+                                            class="absolute bottom-3 left-3 inline-flex items-center rounded-full border border-white/25 bg-[#142023]/80 px-3 py-1 font-mono text-[11px] font-semibold text-[#B8EFF2] backdrop-blur-sm"
                                             x-text="slide.badge"
                                         ></span>
                                     </div>
@@ -181,7 +193,7 @@
 
                         <!-- Bottom-Right Floating Stat Card -->
                         <div class="absolute -bottom-7 -right-4 z-20 flex items-center gap-3 rounded-2xl border-[1.5px] border-[#142023] bg-white/95 px-4 py-2.5 shadow-[2px_2px_0_#142023]">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#A37E2C]">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F5F6] text-[#007D85]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                                 </svg>
@@ -202,7 +214,7 @@
                                 @click="goTo(index)"
                                 :aria-label="'Tampilkan ' + slide.title"
                                 :aria-selected="active === index"
-                                :class="active === index ? 'w-8 bg-[#006039]' : 'w-2.5 bg-[#006039]/30 hover:bg-[#006039]/55'"
+                                :class="active === index ? 'w-8 bg-[#007D85]' : 'w-2.5 bg-[#007D85]/30 hover:bg-[#007D85]/55'"
                                 class="h-2.5 rounded-full transition-all duration-300"
                             ></button>
                         </template>

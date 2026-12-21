@@ -4,27 +4,29 @@
 
 @layer base {
     :root {
-        --kl-deep: #006039;
-        --kl-green: #127749;
-        --kl-gold: #A37E2C;
-        --kl-surface: #EEF3F0;
+        --kl-teal: #007D85;
+        --kl-teal-dark: #005E64;
+        --kl-teal-light: #009CA6;
+        --kl-ice: #E6F5F6;
+        --kl-ink: #142023;
+        --kl-surface: #F8FAFB;
     }
 
     html {
         scroll-behavior: smooth;
-        accent-color: #006039;
+        accent-color: #007D85;
     }
 
     body {
-        background-color: #EEF3F0;
-        color: #0F172A;
-        caret-color: #006039;
+        background-color: #F8FAFB;
+        color: #142023;
+        caret-color: #007D85;
         font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
     ::selection {
-        background-color: rgba(0, 96, 57, 0.16);
-        color: #004629;
+        background-color: rgba(0, 125, 133, 0.16);
+        color: #005E64;
     }
 
     a,
@@ -36,43 +38,28 @@
     }
 
     :focus-visible {
-        outline: 2px solid #006039;
+        outline: 2px solid #007D85;
         outline-offset: 2px;
     }
 }
 
-/* Themed subtle scrollbar */
+/* Clean subtle scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #E8EFEA;
+    background: #F1F5F7;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(0, 96, 57, 0.28);
+    background: rgba(0, 125, 133, 0.28);
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 96, 57, 0.5);
-}
-
-.bg-editorial-grid {
-    background-color: #EEF3F0;
-    background-image: radial-gradient(rgba(0, 96, 57, 0.08) 1px, transparent 1px);
-    background-size: 22px 22px;
-}
-
-.bg-rolex-showcase {
-    background-color: #006039;
-    background-image:
-        radial-gradient(circle at 85% 12%, rgba(163, 126, 44, 0.18), transparent 44%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 100% 100%, 28px 28px, 28px 28px;
+    background: rgba(0, 125, 133, 0.5);
 }
 
 .tabular-nums {

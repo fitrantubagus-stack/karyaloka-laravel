@@ -5,7 +5,7 @@
         <!-- Breadcrumb & Header -->
         <div class="mb-6 flex flex-col justify-between gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-end">
             <div>
-                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#006039]">
+                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-[#007D85]">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
                     </svg>
@@ -53,7 +53,7 @@
                         x-model="nama"
                         required
                         placeholder="Contoh: KaryaLoka × Karasu Crimson Edition — 40mm"
-                        class="mt-1.5 block w-full rounded-xl border-slate-300 text-sm text-slate-900 placeholder-slate-500 shadow-none focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
+                        class="mt-1.5 block w-full rounded-xl border-slate-300 text-sm text-slate-900 placeholder-slate-500 shadow-none focus:border-[#007D85] focus:ring-1 focus:ring-[#007D85]"
                     />
                     <x-input-error :messages="$errors->get('nama')" class="mt-1.5" />
                 </div>
@@ -67,7 +67,7 @@
                             id="kategori"
                             name="kategori"
                             x-model="kategori"
-                            class="mt-1.5 block w-full rounded-xl border-slate-300 text-sm text-slate-900 shadow-none focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
+                            class="mt-1.5 block w-full rounded-xl border-slate-300 text-sm text-slate-900 shadow-none focus:border-[#007D85] focus:ring-1 focus:ring-[#007D85]"
                         >
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat }}">{{ $cat }}</option>
@@ -91,7 +91,7 @@
                                 x-mask:dynamic="$money($input, ',', '.')"
                                 required
                                 placeholder="4.850.000"
-                                class="block w-full rounded-xl border-slate-300 pl-9 font-mono text-sm text-slate-900 placeholder-slate-500 shadow-none tabular-nums focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
+                                class="block w-full rounded-xl border-slate-300 pl-9 font-mono text-sm text-slate-900 placeholder-slate-500 shadow-none tabular-nums focus:border-[#007D85] focus:ring-1 focus:ring-[#007D85]"
                             />
                         </div>
                         <x-input-error :messages="$errors->get('harga')" class="mt-1.5" />
@@ -108,7 +108,7 @@
                             min="0"
                             x-model="stok"
                             required
-                            class="mt-1.5 block w-full rounded-xl border-slate-300 font-mono text-sm text-slate-900 shadow-none tabular-nums focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
+                            class="mt-1.5 block w-full rounded-xl border-slate-300 font-mono text-sm text-slate-900 shadow-none tabular-nums focus:border-[#007D85] focus:ring-1 focus:ring-[#007D85]"
                         />
                         <x-input-error :messages="$errors->get('stok')" class="mt-1.5" />
                     </div>
@@ -123,7 +123,7 @@
                         name="deskripsi"
                         rows="4"
                         placeholder="Jelaskan kaliber mesin, material baja 316L, kaca safir, dan nomor edisi kolaborasi..."
-                        class="mt-1.5 rounded-xl border-slate-300 focus:border-[#006039] focus:ring-[#006039]"
+                        class="mt-1.5 rounded-xl border-slate-300 focus:border-[#007D85] focus:ring-[#007D85]"
                     >{{ old('deskripsi') }}</x-text-area>
                     <x-input-error :messages="$errors->get('deskripsi')" class="mt-1.5" />
                 </div>
@@ -139,7 +139,7 @@
                         accept="image/png,image/jpeg,image/jpg,image/webp"
                         @change="previewFile($event)"
                         required
-                        class="mt-1.5 block w-full cursor-pointer rounded-xl border border-slate-300 bg-slate-50 text-xs text-slate-700 file:mr-3 file:border-0 file:bg-[#006039] file:px-4 file:py-2.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#004629]"
+                        class="mt-1.5 block w-full cursor-pointer rounded-xl border border-slate-300 bg-slate-50 text-xs text-slate-700 file:mr-3 file:border-0 file:bg-[#007D85] file:px-4 file:py-2.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#005E64]"
                     />
                     <p class="mt-1.5 text-[11px] text-slate-500">Format: JPG, PNG, atau WEBP. Maksimal ukuran file 2 MB.</p>
                     <x-input-error :messages="$errors->get('foto')" class="mt-1.5" />
@@ -154,7 +154,7 @@
                     </a>
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-2 rounded-xl bg-[#006039] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#006039]/20 transition hover:bg-[#004629]"
+                        class="inline-flex items-center gap-2 rounded-xl bg-[#007D85] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#007D85]/20 transition hover:bg-[#005E64]"
                     >
                         Simpan Produk
                     </button>
@@ -166,7 +166,7 @@
                 <div class="sticky top-24 rounded-2xl border border-slate-200/90 bg-slate-50/60 p-5">
                     <div class="mb-3 flex items-center justify-between">
                         <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-600">Pratinjau Kartu Katalog</span>
-                        <span class="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#004629]">Live Preview</span>
+                        <span class="rounded-md bg-[#E6F5F6] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#007D85]">Live Preview</span>
                     </div>
 
                     <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -177,14 +177,14 @@
                                 x-text="kategori"
                             ></span>
                             <span
-                                :class="Number(stok || 0) <= 5 ? 'bg-rose-600 text-white border-rose-600' : 'border-emerald-200 bg-emerald-50/95 text-[#004629]'"
+                                :class="Number(stok || 0) <= 5 ? 'bg-rose-600 text-white border-rose-600' : 'border-[#007D85]/20 bg-[#E6F5F6]/95 text-[#007D85]'"
                                 class="absolute right-3 top-3 rounded-lg border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                                 x-text="'Stok ' + (stok || 0)"
                             ></span>
                         </div>
                         <div class="p-4">
                             <p class="font-display text-base font-bold text-slate-900" x-text="nama || 'Nama produk akan tampil di sini'"></p>
-                            <p class="mt-1 font-mono text-lg font-bold text-[#006039] tabular-nums" x-text="harga ? 'Rp ' + harga : 'Rp 0'"></p>
+                            <p class="mt-1 font-mono text-lg font-bold text-[#007D85] tabular-nums" x-text="harga ? 'Rp ' + harga : 'Rp 0'"></p>
                         </div>
                     </div>
                 </div>

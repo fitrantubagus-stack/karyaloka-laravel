@@ -17,6 +17,7 @@ class ProductController extends Controller
         'watch-crimson-crow.jpg',
         'watch-emerald-wave.jpg',
         'watch-indigo-mecha.jpg',
+        'watch-kuromi-charm.jpg',
         'watch-obsidian-shinobi.jpg',
     ];
 
@@ -26,6 +27,7 @@ class ProductController extends Controller
         $totalStok = (int) Product::sum('stok');
         $nilaiKatalog = (int) Product::selectRaw('COALESCE(SUM(harga * stok), 0) as total')->value('total');
         $stokMenipisCount = Product::where('stok', '<=', 5)->count();
+        $limitedCollabCount = Product::where('kategori', 'Limited Collab')->count();
 
         $categoryBreakdown = collect(Product::CATEGORIES)->map(function (string $cat) {
             $items = Product::where('kategori', $cat)->get();
@@ -47,6 +49,7 @@ class ProductController extends Controller
                 'totalStok' => $totalStok,
                 'nilaiKatalog' => $nilaiKatalog,
                 'stokMenipis' => $stokMenipisCount,
+                'limitedCollab' => $limitedCollabCount,
             ],
             'categoryBreakdown' => $categoryBreakdown,
             'maxStokCat' => $maxStokCat,

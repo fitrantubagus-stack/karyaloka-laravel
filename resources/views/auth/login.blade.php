@@ -4,7 +4,7 @@
     <div class="mb-7">
         <h1 class="font-display text-[32px] font-bold leading-[1.12] tracking-tight text-[#142023] sm:text-[36px]">
             Selamat datang
-            <span class="block text-[#006039]">kembali!</span>
+            <span class="block text-[#007D85]">kembali!</span>
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Masuk untuk mengelola katalog jam tangan kolaborasi anime, memantau stok edisi terbatas, dan memperbarui harga studio.
@@ -38,7 +38,7 @@
                 autofocus
                 autocomplete="username"
                 placeholder="admin@karyaloka.id"
-                class="mt-1.5 block h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-[#142023] placeholder-slate-400 shadow-none transition focus:border-[#006039] focus:ring-2 focus:ring-[#006039]/20"
+                class="mt-1.5 block h-[44px] w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-[#142023] placeholder-slate-400 shadow-none transition focus:border-[#007D85] focus:ring-2 focus:ring-[#007D85]/20"
             />
             <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
         </div>
@@ -57,14 +57,14 @@
                     required
                     autocomplete="current-password"
                     placeholder="Masukkan kata sandi"
-                    class="block h-[44px] w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-11 text-sm text-[#142023] placeholder-slate-400 shadow-none transition focus:border-[#006039] focus:ring-2 focus:ring-[#006039]/20"
+                    class="block h-[44px] w-full rounded-xl border border-slate-300 bg-white pl-3.5 pr-11 text-sm text-[#142023] placeholder-slate-400 shadow-none transition focus:border-[#007D85] focus:ring-2 focus:ring-[#007D85]/20"
                 />
                 <button
                     type="button"
                     @click="showPassword = !showPassword"
                     :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
                     :aria-pressed="showPassword"
-                    class="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-[#006039]"
+                    class="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-[#007D85]"
                 >
                     <!-- Eye icon (when hidden) -->
                     <svg x-show="!showPassword" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -90,7 +90,7 @@
                     id="remember_me"
                     type="checkbox"
                     name="remember"
-                    class="h-4 w-4 rounded border-slate-300 text-[#006039] shadow-none focus:ring-[#006039]"
+                    class="h-4 w-4 rounded border-slate-300 text-[#007D85] shadow-none focus:ring-[#007D85]"
                 >
                 <span class="ms-2 text-xs font-medium text-slate-600">Ingat saya</span>
             </label>
@@ -98,9 +98,9 @@
             <button
                 type="button"
                 @click="email = 'admin@karyaloka.id'; password = 'password'"
-                class="inline-flex items-center gap-1.5 rounded-full border border-[#A37E2C]/40 bg-[#FEF9EC] px-3 py-1 font-mono text-[11px] font-semibold text-[#6F5317] transition hover:bg-[#A37E2C]/15"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[#007D85]/30 bg-[#E6F5F6] px-3 py-1 font-mono text-[11px] font-semibold text-[#005E64] transition hover:bg-[#007D85]/15"
             >
-                <span class="h-1.5 w-1.5 rounded-full bg-[#A37E2C]" aria-hidden="true"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-[#007D85]" aria-hidden="true"></span>
                 Isi Akun Demo
             </button>
         </div>
@@ -109,17 +109,17 @@
         <div class="pt-2">
             <button
                 type="submit"
-                class="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#142023] bg-[#006039] px-6 text-sm font-semibold text-white shadow-[2px_2px_0_#142023] transition duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#004E2E] hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#006039] focus-visible:ring-offset-2"
+                class="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#142023] bg-[#007D85] px-6 text-sm font-semibold text-white shadow-[2px_2px_0_#142023] transition duration-150 hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-[#005E64] hover:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007D85] focus-visible:ring-offset-2"
             >
                 Masuk
-                <svg class="h-4 w-4 text-[#E5C77B]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <svg class="h-4 w-4 text-[#B8EFF2]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
                 </svg>
             </button>
         </div>
 
         <!-- Demo Hint -->
-        <div class="rounded-xl border border-[#006039]/15 bg-[#E7F3EE]/65 px-3.5 py-2.5 text-xs text-[#004629]">
+        <div class="rounded-xl border border-[#007D85]/15 bg-[#E6F5F6]/65 px-3.5 py-2.5 text-xs text-[#005E64]">
             <span class="font-semibold">Akun Demo:</span>
             <span class="font-mono">admin@karyaloka.id</span> &middot; <span class="font-mono">password</span>
         </div>
@@ -127,7 +127,7 @@
         @if (Route::has('register'))
             <p class="pt-1 text-center text-xs text-slate-600">
                 Belum punya akun admin?
-                <a href="{{ route('register') }}" class="font-semibold text-[#006039] hover:underline">Daftar baru</a>
+                <a href="{{ route('register') }}" class="font-semibold text-[#007D85] hover:underline">Daftar baru</a>
             </p>
         @endif
     </form>

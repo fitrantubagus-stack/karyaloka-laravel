@@ -149,8 +149,8 @@
         </section>
 
         <!-- Page Header Action Bar & Solid Pill CTA -->
-        <div class="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 sm:flex-row sm:items-center">
-            <div>
+        <div class="mt-6 flex flex-col justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 md:flex-row md:items-center">
+            <div class="min-w-0 max-w-xl">
                 <h2 class="font-display text-xl font-bold tracking-tight text-[#142023] sm:text-2xl">
                     @if ($selectedKategori)
                         Kategori: {{ $selectedKategori }}
@@ -165,7 +165,7 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <div class="flex shrink-0 flex-wrap items-center gap-3 self-start sm:flex-nowrap md:self-auto">
                 <!-- Table / Grid View Toggle -->
                 <div class="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFB] p-1" role="group" aria-label="Mode tampilan katalog">
                     <button
@@ -200,7 +200,7 @@
                 <!-- Solid #007D85 Pill CTA with Crisp Ink Offset Shadow -->
                 <a
                     href="{{ route('products.create') }}"
-                    class="inline-flex items-center gap-2 rounded-full border border-[#142023] bg-[#007D85] px-5 py-2.5 text-xs font-bold text-white shadow-[2px_2px_0_#142023] transition hover:-translate-y-0.5 hover:bg-[#005E64] active:translate-y-0"
+                    class="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#142023] bg-[#007D85] px-5 py-2.5 text-xs font-bold text-white shadow-[2px_2px_0_#142023] transition hover:-translate-y-0.5 hover:bg-[#005E64] active:translate-y-0"
                 >
                     <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
@@ -277,40 +277,40 @@
                     <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
                         <thead class="bg-[#F8FAFB] text-[11px] font-bold uppercase tracking-wider text-slate-500">
                             <tr>
-                                <th scope="col" class="px-5 py-3.5">Produk</th>
-                                <th scope="col" class="px-4 py-3.5">Kategori</th>
-                                <th scope="col" class="px-4 py-3.5 text-right">Harga</th>
-                                <th scope="col" class="px-4 py-3.5 text-center">Stok</th>
-                                <th scope="col" class="px-5 py-3.5 text-right">Aksi</th>
+                                <th scope="col" class="px-4 py-3.5">Produk</th>
+                                <th scope="col" class="px-3 py-3.5">Kategori</th>
+                                <th scope="col" class="px-3 py-3.5 text-right">Harga</th>
+                                <th scope="col" class="px-3 py-3.5 text-center">Stok</th>
+                                <th scope="col" class="px-4 py-3.5 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 bg-white">
                             @foreach ($products as $product)
                                 <tr class="transition hover:bg-[#E6F5F6]/35">
-                                    <td class="px-5 py-3.5">
-                                        <div class="flex items-center gap-3.5">
+                                    <td class="px-4 py-3.5">
+                                        <div class="flex items-center gap-3">
                                             <img
                                                 src="{{ $product->foto_url }}"
                                                 alt="{{ $product->nama }}"
-                                                class="h-12 w-14 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
+                                                class="h-11 w-12 shrink-0 rounded-xl object-cover ring-1 ring-slate-200"
                                             />
-                                            <div class="min-w-0">
-                                                <p class="truncate font-display text-sm font-bold text-[#142023]">{{ $product->nama }}</p>
+                                            <div class="min-w-0 max-w-[180px] sm:max-w-[210px] xl:max-w-[235px] 2xl:max-w-[320px]">
+                                                <p class="truncate font-display text-sm font-bold text-[#142023]" title="{{ $product->nama }}">{{ $product->nama }}</p>
                                                 <p class="font-mono text-[11px] text-slate-500">
                                                     #KL-{{ str_pad((string) $product->id, 4, '0', STR_PAD_LEFT) }}
                                                 </p>
                                             </div>
                                         </div>
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3.5">
-                                        <span class="rounded-full border border-slate-200 bg-[#F8FAFB] px-3 py-1 text-xs font-semibold text-[#142023]">
+                                    <td class="whitespace-nowrap px-3 py-3.5">
+                                        <span class="rounded-full border border-slate-200 bg-[#F8FAFB] px-2.5 py-1 text-xs font-semibold text-[#142023]">
                                             {{ $product->kategori }}
                                         </span>
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3.5 text-right font-mono text-sm font-bold text-[#007D85] tabular-nums">
+                                    <td class="whitespace-nowrap px-3 py-3.5 text-right font-mono text-sm font-bold text-[#007D85] tabular-nums">
                                         {{ $product->formatted_harga }}
                                     </td>
-                                    <td class="whitespace-nowrap px-4 py-3.5 text-center">
+                                    <td class="whitespace-nowrap px-3 py-3.5 text-center">
                                         @if ($product->stok <= 5)
                                             <span class="inline-flex items-center rounded-full bg-rose-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-rose-800 tabular-nums">
                                                 {{ $product->stok }} unit
@@ -321,25 +321,25 @@
                                             </span>
                                         @endif
                                     </td>
-                                    <td class="whitespace-nowrap px-5 py-3.5 text-right">
+                                    <td class="whitespace-nowrap px-4 py-3.5 text-right">
                                         <div class="inline-flex items-center justify-end gap-1.5">
                                             <button
                                                 type="button"
                                                 @click="openDetail({{ $product->id }})"
-                                                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#142023] transition hover:border-[#007D85]/40 hover:bg-[#E6F5F6] hover:text-[#007D85]"
+                                                class="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#142023] transition hover:border-[#007D85]/40 hover:bg-[#E6F5F6] hover:text-[#007D85]"
                                             >
                                                 Detail
                                             </button>
                                             <a
                                                 href="{{ route('products.edit', $product) }}"
-                                                class="inline-flex items-center gap-1 rounded-full bg-[#E6F5F6] px-3 py-1.5 text-xs font-semibold text-[#007D85] transition hover:bg-[#007D85] hover:text-white"
+                                                class="inline-flex items-center gap-1 rounded-full bg-[#E6F5F6] px-2.5 py-1.5 text-xs font-semibold text-[#007D85] transition hover:bg-[#007D85] hover:text-white"
                                             >
                                                 Edit
                                             </a>
                                             <button
                                                 type="button"
                                                 @click="openDelete({{ $product->id }})"
-                                                class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white"
+                                                class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white"
                                             >
                                                 Hapus
                                             </button>

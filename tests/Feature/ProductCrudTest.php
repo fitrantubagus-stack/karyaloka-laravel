@@ -195,4 +195,72 @@ class ProductCrudTest extends TestCase
             ->assertDontSee('Diver Stok Aman')
             ->assertSee('<input type="hidden" name="stok" value="menipis">', false);
     }
+
+    public function test_products_index_renders_kpi_cards_pill_cta_and_table_actions(): void
+    {
+        $user = User::factory()->create();
+        $product = Product::create([
+            'nama' => 'KaryaLoka × Kurama Ninja Fox Nine-Tails — Automatic',
+            'kategori' => 'Automatic',
+            'harga' => 4250000,
+            'stok' => 14,
+            'deskripsi' => 'Dial oranye-hitam aksen cakra emas.',
+            'foto' => 'watch-ninja-fox.jpg',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/products')
+            ->assertOk()
+            ->assertSee('Total Koleksi')
+            ->assertSee('Total Unit Stok')
+            ->assertSee('Nilai Katalog')
+            ->assertSee('shadow-[2px_2px_0_#142023]', false)
+            ->assertSee('Detail')
+            ->assertSee('Edit')
+            ->assertSee('Hapus')
+            ->assertSee($product->nama);
+
+        $this->actingAs($user)
+            ->get('/products/create')
+            ->assertOk()
+            ->assertSee('Tambah Edisi Baru');
+
+        $this->actingAs($user)
+            ->get("/products/{$product->id}/edit")
+            ->assertOk()
+            ->assertSee('Edit Produk')
+            ->assertSee($product->nama);
+    }
+
+    public function test_deleting_product_with_new_anime_seed_jpgs_preserves_seed_files(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('watch-ninja-fox.jpg', 'fake-fox');
+        Storage::disk('public')->put('watch-cosmic-sorcerer.jpg', 'fake-sorcerer');
+
+        $user = User::factory()->create();
+        $fox = Product::create([
+            'nama' => 'Seeded Ninja Fox Watch',
+            'kategori' => 'Automatic',
+            'harga' => 4250000,
+            'stok' => 14,
+            'deskripsi' => 'Protected fox seed test.',
+            'foto' => 'watch-ninja-fox.jpg',
+        ]);
+        $sorcerer = Product::create([
+            'nama' => 'Seeded Cosmic Sorcerer Watch',
+            'kategori' => 'Dress Watch',
+            'harga' => 4650000,
+            'stok' => 11,
+            'deskripsi' => 'Protected sorcerer seed test.',
+            'foto' => 'watch-cosmic-sorcerer.jpg',
+        ]);
+
+        $this->actingAs($user)->delete("/products/{$fox->id}")->assertRedirect('/products');
+        $this->actingAs($user)->delete("/products/{$sorcerer->id}")->assertRedirect('/products');
+
+        $this->assertDatabaseCount('products', 0);
+        Storage::disk('public')->assertExists('watch-ninja-fox.jpg');
+        Storage::disk('public')->assertExists('watch-cosmic-sorcerer.jpg');
+    }
 }

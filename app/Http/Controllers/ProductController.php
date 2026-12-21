@@ -14,10 +14,12 @@ class ProductController extends Controller
     private const PROTECTED_FILES = [
         'noimage.png',
         'noimage.svg',
+        'watch-cosmic-sorcerer.jpg',
         'watch-crimson-crow.jpg',
         'watch-emerald-wave.jpg',
         'watch-indigo-mecha.jpg',
         'watch-kuromi-charm.jpg',
+        'watch-ninja-fox.jpg',
         'watch-obsidian-shinobi.jpg',
     ];
 
@@ -96,6 +98,7 @@ class ProductController extends Controller
         $totalStok = (int) Product::sum('stok');
         $nilaiKatalog = (int) Product::selectRaw('COALESCE(SUM(harga * stok), 0) as total')->value('total');
         $stokMenipis = Product::where('stok', '<=', 5)->count();
+        $limitedCollab = Product::where('kategori', 'Limited Collab')->count();
 
         return view('products.index', [
             'products' => $products,
@@ -109,6 +112,7 @@ class ProductController extends Controller
                 'totalStok' => $totalStok,
                 'nilaiKatalog' => $nilaiKatalog,
                 'stokMenipis' => $stokMenipis,
+                'limitedCollab' => $limitedCollab,
             ],
         ]);
     }

@@ -71,11 +71,15 @@
                             @php $isDashboard = request()->routeIs('dashboard'); @endphp
                             <a
                                 href="{{ route('dashboard') }}"
-                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isDashboard ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isDashboard ? 'bg-[#E6F5F6] text-[#007D85] ring-1 ring-[#007D85]/15' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                             >
-                                <svg class="h-[18px] w-[18px] shrink-0 {{ $isDashboard ? 'text-[#007D85]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3 10.5L12 3l9 7.5" />
-                                    <path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5" />
+                                <!-- Handcrafted Multi-Color Duotone Home Icon -->
+                                <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                    <rect x="6" y="15" width="24" height="16" rx="4" fill="#CCFBF1" stroke="#007D85" stroke-width="2" />
+                                    <path d="M4.5 16.5L18 5.5L31.5 16.5" stroke="#007D85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M18 6.5L29 15.5H7L18 6.5Z" fill="#009CA6" fill-opacity="0.24" />
+                                    <rect x="14.5" y="21" width="7" height="10" rx="2.5" fill="#F59E0B" stroke="#B45309" stroke-width="1.6" />
+                                    <circle cx="19.5" cy="26" r="1" fill="#FEF3C7" />
                                 </svg>
                                 <span>Dashboard</span>
                             </a>
@@ -94,13 +98,18 @@
 
                             <a
                                 href="{{ route('products.index') }}"
-                                class="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isAllProducts ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                class="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isAllProducts ? 'bg-[#E6F5F6] text-[#007D85] ring-1 ring-[#007D85]/15' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <svg class="h-[18px] w-[18px] shrink-0 {{ $isAllProducts ? 'text-[#007D85]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="12" r="6" />
-                                        <polyline points="12 9 12 12 14 13.5" />
-                                        <path d="M9.5 2h5M9.5 22h5" />
+                                    <!-- Handcrafted Multi-Color Duotone Wristwatch Catalog Icon -->
+                                    <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                        <rect x="13" y="4" width="10" height="6.5" rx="2.5" fill="#007D85" stroke="#005E64" stroke-width="1.6" />
+                                        <rect x="13" y="25.5" width="10" height="6.5" rx="2.5" fill="#007D85" stroke="#005E64" stroke-width="1.6" />
+                                        <circle cx="18" cy="18" r="9.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="2" />
+                                        <rect x="27.2" y="15.8" width="3" height="4.4" rx="1.2" fill="#F59E0B" stroke="#B45309" stroke-width="1.2" />
+                                        <path d="M18 18L14.5 14.8" stroke="#142023" stroke-width="2" stroke-linecap="round" />
+                                        <path d="M18 18L22.5 14.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+                                        <circle cx="18" cy="18" r="1.7" fill="#0284C7" />
                                     </svg>
                                     <span>Semua Produk</span>
                                 </span>
@@ -111,23 +120,27 @@
 
                             <a
                                 href="{{ route('products.create') }}"
-                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isCreateProduct ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isCreateProduct ? 'bg-[#E6F5F6] text-[#007D85] ring-1 ring-[#007D85]/15' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                             >
-                                <svg class="h-[18px] w-[18px] shrink-0 {{ $isCreateProduct ? 'text-[#007D85]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="9" />
-                                    <path d="M12 8v8M8 12h8" />
+                                <!-- Handcrafted Multi-Color Duotone Add Edition Icon -->
+                                <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                    <circle cx="18" cy="18" r="12.5" fill="#D1FAE5" stroke="#059669" stroke-width="2" />
+                                    <path d="M18 12V24M12 18H24" stroke="#047857" stroke-width="2.6" stroke-linecap="round" />
+                                    <circle cx="27.5" cy="8.5" r="3" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.4" />
                                 </svg>
                                 <span>Tambah Produk</span>
                             </a>
 
                             <a
                                 href="{{ route('products.index', ['stok' => 'menipis']) }}"
-                                class="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isLowStock ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                class="group flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isLowStock ? 'bg-[#E6F5F6] text-[#007D85] ring-1 ring-[#007D85]/15' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <svg class="h-[18px] w-[18px] shrink-0 {{ $isLowStock ? 'text-[#007D85]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                                        <path d="M12 9v4m0 4h.01" />
+                                    <!-- Handcrafted Multi-Color Duotone Low-Stock Alert Icon -->
+                                    <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                        <path d="M16.1 6.7C16.9 5.2 19.1 5.2 19.9 6.7L30.8 26.8C31.6 28.2 30.6 30 28.9 30H7.1C5.4 30 4.4 28.2 5.2 26.8L16.1 6.7Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-linejoin="round" />
+                                        <path d="M18 13.5V20.5" stroke="#E11D48" stroke-width="2.6" stroke-linecap="round" />
+                                        <circle cx="18" cy="24.8" r="1.6" fill="#E11D48" />
                                     </svg>
                                     <span>Stok Menipis</span>
                                 </span>
@@ -139,16 +152,46 @@
                             </a>
                         </div>
 
-                        <!-- Category Quick Links -->
+                        <!-- Category Quick Links with Vibrant Multi-Color Mini Duotone Icons -->
                         <div class="mt-3 space-y-0.5 border-t border-slate-100 pt-3">
                             @foreach (\App\Models\Product::CATEGORIES as $cat)
                                 @php $activeCat = request('kategori') === $cat; @endphp
                                 <a
                                     href="{{ route('products.index', ['kategori' => $cat]) }}"
-                                    class="group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition {{ $activeCat ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-500 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                    class="group flex items-center justify-between rounded-xl px-3 py-2 text-xs font-semibold transition {{ $activeCat ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                                 >
                                     <span class="flex items-center gap-2.5">
-                                        <span class="h-1.5 w-1.5 rounded-full {{ $activeCat ? 'bg-[#007D85]' : 'bg-slate-300 group-hover:bg-[#007D85]' }}"></span>
+                                        @if ($cat === 'Limited Collab')
+                                            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <path d="M14 3.5L16.8 9.7L23.5 10.5L18.4 15L19.9 21.6L14 18.2L8.1 21.6L9.6 15L4.5 10.5L11.2 9.7L14 3.5Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7" stroke-linejoin="round" />
+                                                <circle cx="14" cy="13.5" r="2.2" fill="#F43F5E" />
+                                            </svg>
+                                        @elseif ($cat === 'Automatic')
+                                            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <circle cx="14" cy="14" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1.7" />
+                                                <circle cx="14" cy="14" r="4" fill="#F59E0B" stroke="#B45309" stroke-width="1.4" />
+                                                <path d="M14 3V5.5M14 22.5V25M3 14H5.5M22.5 14H25" stroke="#6D28D9" stroke-width="1.8" stroke-linecap="round" />
+                                            </svg>
+                                        @elseif ($cat === 'Chronograph')
+                                            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <circle cx="14" cy="15.5" r="8.5" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.7" />
+                                                <path d="M11 4.5H17M14 4.5V7" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" />
+                                                <path d="M14 15.5L18.2 11.8" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" />
+                                                <circle cx="14" cy="15.5" r="1.5" fill="#0284C7" />
+                                            </svg>
+                                        @elseif ($cat === 'Diver')
+                                            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <circle cx="14" cy="14" r="9.5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.7" />
+                                                <path d="M7.5 15.5C9.5 13.5 11.5 13.5 13.5 15.5C15.5 17.5 17.5 17.5 20.5 15" stroke="#0284C7" stroke-width="2" stroke-linecap="round" />
+                                                <path d="M9.5 11C11 9.8 12.5 9.8 14 11C15.5 12.2 17 12.2 18.5 11" stroke="#0D9488" stroke-width="1.8" stroke-linecap="round" />
+                                            </svg>
+                                        @else
+                                            <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                                                <path d="M14 4.5L22.5 11.5L14 23.5L5.5 11.5L14 4.5Z" fill="#FCE7F3" stroke="#DB2777" stroke-width="1.7" stroke-linejoin="round" />
+                                                <path d="M5.5 11.5H22.5" stroke="#F59E0B" stroke-width="1.6" />
+                                                <circle cx="14" cy="11.5" r="1.8" fill="#F59E0B" />
+                                            </svg>
+                                        @endif
                                         <span>{{ $cat }}</span>
                                     </span>
                                     <span class="font-mono text-[11px] tabular-nums {{ $activeCat ? 'text-[#007D85]' : 'text-slate-400' }}">
@@ -166,11 +209,13 @@
                             @php $isProfile = request()->routeIs('profile.edit'); @endphp
                             <a
                                 href="{{ route('profile.edit') }}"
-                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isProfile ? 'bg-[#E6F5F6] text-[#007D85]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
+                                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ $isProfile ? 'bg-[#E6F5F6] text-[#007D85] ring-1 ring-[#007D85]/15' : 'text-slate-600 hover:bg-slate-50 hover:text-[#142023]' }}"
                             >
-                                <svg class="h-[18px] w-[18px] shrink-0 {{ $isProfile ? 'text-[#007D85]' : 'text-slate-400 group-hover:text-slate-600' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <circle cx="12" cy="8" r="4" />
-                                    <path d="M5 20a7 7 0 0114 0" />
+                                <!-- Handcrafted Multi-Color Duotone Profile Icon -->
+                                <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                    <circle cx="18" cy="18" r="13" fill="#EDE9FE" stroke="#6366F1" stroke-width="1.8" />
+                                    <circle cx="18" cy="13.5" r="4.5" fill="#FDE68A" stroke="#D97706" stroke-width="1.6" />
+                                    <path d="M10.5 27.5C11.8 23.2 14.6 21 18 21C21.4 21 24.2 23.2 25.5 27.5" fill="#6366F1" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" />
                                 </svg>
                                 <span>Pengaturan Profil</span>
                             </a>
@@ -181,10 +226,11 @@
                                     type="submit"
                                     class="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-600 transition hover:bg-rose-50 hover:text-rose-700"
                                 >
-                                    <svg class="h-[18px] w-[18px] shrink-0 text-slate-400 group-hover:text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
-                                        <polyline points="16 17 21 12 16 7" />
-                                        <line x1="21" y1="12" x2="9" y2="12" />
+                                    <!-- Handcrafted Multi-Color Duotone Logout Icon -->
+                                    <svg class="h-[22px] w-[22px] shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                        <rect x="6" y="7" width="14" height="22" rx="3.5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.9" />
+                                        <path d="M16 18H29.5" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                                        <path d="M24.5 13L30 18L24.5 23" stroke="#E11D48" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
                                     </svg>
                                     <span>Keluar</span>
                                 </button>
@@ -262,9 +308,10 @@
                                     href="{{ route('profile.edit') }}"
                                     class="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-[#E6F5F6] hover:text-[#007D85]"
                                 >
-                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <circle cx="12" cy="8" r="4" />
-                                        <path d="M5 20a7 7 0 0114 0" />
+                                    <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                        <circle cx="18" cy="18" r="13" fill="#EDE9FE" stroke="#6366F1" stroke-width="2" />
+                                        <circle cx="18" cy="13.5" r="4.5" fill="#FDE68A" stroke="#D97706" stroke-width="1.6" />
+                                        <path d="M10.5 27.5C11.8 23.2 14.6 21 18 21C21.4 21 24.2 23.2 25.5 27.5" fill="#6366F1" stroke="#4338CA" stroke-width="1.6" stroke-linecap="round" />
                                     </svg>
                                     Profil Saya
                                 </a>
@@ -274,10 +321,10 @@
                                         type="submit"
                                         class="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-700 transition hover:bg-rose-50"
                                     >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
-                                            <polyline points="16 17 21 12 16 7" />
-                                            <line x1="21" y1="12" x2="9" y2="12" />
+                                        <svg class="h-[18px] w-[18px] shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                                            <rect x="6" y="7" width="14" height="22" rx="3.5" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+                                            <path d="M16 18H29.5" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" />
+                                            <path d="M24.5 13L30 18L24.5 23" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                                         </svg>
                                         Keluar
                                     </button>

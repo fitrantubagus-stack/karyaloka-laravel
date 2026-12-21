@@ -93,4 +93,48 @@ class ProductCrudTest extends TestCase
         $this->assertDatabaseCount('products', 0);
         Storage::disk('public')->assertMissing($newFoto);
     }
+
+    public function test_dashboard_renders_operational_banners_and_low_stock_metrics(): void
+    {
+        $user = User::factory()->create();
+        Product::create([
+            'nama' => 'KaryaLoka Heavyweight Hoodie — Ink Black',
+            'kategori' => 'Essentials',
+            'harga' => 479000,
+            'stok' => 4,
+            'deskripsi' => 'Hoodie 420gsm.',
+            'foto' => 'seed-hoodie.jpg',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertOk()
+            ->assertSee('Ringkasan Dasbor KaryaLoka')
+            ->assertSee('Perhatian Restock:')
+            ->assertSee('Katalog Operasional Aktif')
+            ->assertSee('KaryaLoka Heavyweight Hoodie — Ink Black');
+    }
+
+    public function test_deleting_product_with_protected_seed_jpg_does_not_delete_seed_file(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('seed-parka.jpg', 'fake-image-content');
+
+        $user = User::factory()->create();
+        $product = Product::create([
+            'nama' => 'Seeded Parka',
+            'kategori' => 'Outerwear',
+            'harga' => 649000,
+            'stok' => 10,
+            'deskripsi' => 'Protected seed image test.',
+            'foto' => 'seed-parka.jpg',
+        ]);
+
+        $this->actingAs($user)
+            ->delete("/products/{$product->id}")
+            ->assertRedirect('/products');
+
+        $this->assertDatabaseCount('products', 0);
+        Storage::disk('public')->assertExists('seed-parka.jpg');
+    }
 }

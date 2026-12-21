@@ -15,43 +15,38 @@
     </head>
     <body class="font-sans antialiased text-slate-900 bg-editorial-grid">
         <div class="grid min-h-screen grid-cols-1 lg:grid-cols-12">
-            <!-- Left Visual Brand Showcase -->
-            <div class="relative hidden flex-col justify-between overflow-hidden bg-emerald-grid p-10 text-white lg:col-span-6 lg:flex xl:p-14">
+            <!-- Left Visual Brand Showcase with Friendly Cartoon Operator Illustration -->
+            <div class="relative hidden flex-col justify-between overflow-hidden bg-rolex-showcase p-10 text-white lg:col-span-6 lg:flex xl:p-12">
                 <div>
                     <x-application-logo :light="true" />
                 </div>
 
-                <div class="max-w-lg">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-3 py-1 font-mono text-[11px] font-medium text-emerald-200">
-                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                        Sistem Operasional Katalog · Live CRUD
-                    </span>
-
-                    <h2 class="mt-5 font-display text-4xl font-bold leading-[1.12] tracking-tight text-white">
-                        Kelola katalog produk lokal dengan presisi &amp; cepat.
+                <div class="my-8 max-w-xl">
+                    <h2 class="font-display text-3xl font-bold leading-[1.15] tracking-tight text-white xl:text-4xl">
+                        Kelola katalog produk lokal dengan presisi dan tenang.
                     </h2>
 
-                    <p class="mt-4 text-sm leading-relaxed text-emerald-100/80">
-                        Satu panel terpadu untuk memantau stok gudang, memperbarui harga Rupiah otomatis, mengunggah foto produk dengan pratinjau langsung, dan menganalisis distribusi kategori.
+                    <p class="mt-3 max-w-lg text-sm leading-relaxed text-emerald-100/90">
+                        Pantau stok gudang, perbarui harga Rupiah otomatis, unggah foto studio dengan pratinjau langsung, dan jaga prioritas restock dari satu ruang kerja operator.
                     </p>
 
-                    <div class="mt-8 grid grid-cols-3 gap-3">
-                        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                            <p class="font-mono text-lg font-semibold text-white">CRUD</p>
-                            <p class="mt-0.5 text-[11px] text-emerald-200/80">Create, Read, Edit, Delete</p>
+                    <!-- Framed Cartoon Operator Illustration -->
+                    <div class="mt-7 overflow-hidden rounded-2xl border border-[#C8A550]/35 bg-[#004629]/65 p-2.5 shadow-xl shadow-black/25">
+                        <div class="overflow-hidden rounded-xl bg-[#F4F7F5]">
+                            <img
+                                src="{{ asset('images/operator-login-illustration.jpg') }}"
+                                alt="Ilustrasi operator katalog KaryaLoka mengelola inventaris dan produk"
+                                class="h-64 w-full object-cover object-center xl:h-72"
+                            />
                         </div>
-                        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                            <p class="font-mono text-lg font-semibold text-amber-300">Rp Mask</p>
-                            <p class="mt-0.5 text-[11px] text-emerald-200/80">Format Rupiah real-time</p>
-                        </div>
-                        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
-                            <p class="font-mono text-lg font-semibold text-emerald-300">Storage</p>
-                            <p class="mt-0.5 text-[11px] text-emerald-200/80">Upload &amp; cleanup aman</p>
+                        <div class="mt-2.5 flex items-center justify-between px-2 pb-0.5 text-xs text-emerald-100/90">
+                            <span class="font-medium">Ruang Kerja Operator KaryaLoka</span>
+                            <span class="font-mono text-[11px] text-[#E5C77B]">Live CRUD · Rp Mask · Storage</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-[11px] text-emerald-200/70">
+                <div class="flex items-center justify-between border-t border-white/15 pt-5 font-mono text-[11px] text-emerald-100/80">
                     <span>KARYALOKA · PANEL OPERATOR</span>
                     <span>LARAVEL 12 · BREEZE · ALPINE</span>
                 </div>
@@ -63,11 +58,11 @@
                     <x-application-logo />
                 </div>
 
-                <div class="w-full max-w-md rounded-2xl border border-emerald-900/10 bg-white p-7 shadow-sm sm:p-9">
+                <div class="w-full max-w-md rounded-2xl border border-[#006039]/15 bg-white p-7 shadow-md shadow-[#006039]/5 sm:p-9">
                     {{ $slot }}
                 </div>
 
-                <p class="mt-6 font-mono text-[11px] text-slate-400">
+                <p class="mt-6 font-mono text-[11px] text-slate-500">
                     &copy; {{ date('Y') }} KaryaLoka · Panel Operator Katalog
                 </p>
             </div>

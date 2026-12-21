@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 649000,
                 'stok' => 14,
                 'deskripsi' => 'Jaket parka tahan angin berbahan ripstop ringan dengan 4 kantong utilitas dan jahitan seam-sealed untuk mobilitas harian.',
-                'foto' => 'seed-parka.svg',
+                'foto' => 'seed-parka.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Transit Sling 4L — Charcoal',
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 389000,
                 'stok' => 22,
                 'deskripsi' => 'Tas selempang ringkas 4 liter berbahan nilon daur ulang anti-cipratan dengan kompartemen cepat untuk ponsel dan dompet.',
-                'foto' => 'seed-sling.svg',
+                'foto' => 'seed-sling.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Slim Card Wallet — Terracotta',
@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 219000,
                 'stok' => 31,
                 'deskripsi' => 'Dompet kartu tipis berbahan kulit nabati dengan pull-tab cepat untuk 6 kartu dan lipatan uang kertas.',
-                'foto' => 'seed-wallet.svg',
+                'foto' => 'seed-wallet.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Daily Tote 16L — Warm Sand',
@@ -51,7 +51,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 429000,
                 'stok' => 9,
                 'deskripsi' => 'Tote bag kanvas 14oz dengan sleeve laptop 14 inci berlapis busa dan tali webbing ergonomis.',
-                'foto' => 'seed-tote.svg',
+                'foto' => 'seed-tote.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Heavyweight Hoodie — Ink Black',
@@ -59,7 +59,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 479000,
                 'stok' => 4,
                 'deskripsi' => 'Hoodie katun fleece 420gsm potongan boxy rileks tanpa tali serut untuk siluet minimalis.',
-                'foto' => 'seed-hoodie.svg',
+                'foto' => 'seed-hoodie.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Low-Top Runner — Bone',
@@ -67,7 +67,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 789000,
                 'stok' => 7,
                 'deskripsi' => 'Sneaker harian bersol EVA responsif dengan upper suede dan mesh bernapas untuk jalan kaki seharian.',
-                'foto' => 'seed-sneaker.svg',
+                'foto' => 'seed-sneaker.jpg',
             ],
             [
                 'nama' => 'KaryaLoka 6-Panel Nylon Cap — Forest',
@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 159000,
                 'stok' => 18,
                 'deskripsi' => 'Topi 6-panel ringan cepat kering dengan pengatur belakang webbing dan visor melengkung lembut.',
-                'foto' => 'seed-cap.svg',
+                'foto' => 'seed-cap.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Commuter Pack 22L — Matte Black',
@@ -83,7 +83,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 899000,
                 'stok' => 3,
                 'deskripsi' => 'Ransel kerja 22 liter dengan bukaan clamshell penuh, kompartemen laptop 16 inci, dan kantong botol tersembunyi.',
-                'foto' => 'seed-backpack.svg',
+                'foto' => 'seed-backpack.jpg',
             ],
             [
                 'nama' => 'KaryaLoka Utility Vest — Stone Gray',
@@ -91,7 +91,7 @@ class DatabaseSeeder extends Seeder
                 'harga' => 529000,
                 'stok' => 11,
                 'deskripsi' => 'Rompi layering ringan berbahan taslan matte dengan ritsleting dua arah dan saku dada tersembunyi.',
-                'foto' => 'seed-vest.svg',
+                'foto' => 'seed-vest.jpg',
             ],
         ];
 

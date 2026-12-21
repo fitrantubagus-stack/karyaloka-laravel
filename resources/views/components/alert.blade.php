@@ -8,11 +8,11 @@
         x-transition:leave-start="opacity-100 translate-y-0"
         x-transition:leave-end="opacity-0 -translate-y-1"
         role="alert"
-        class="mb-6 flex items-center justify-between gap-4 rounded-lg border border-teal-200 bg-teal-50/80 px-4 py-3 text-sm text-teal-950"
+        class="mb-6 flex items-center justify-between gap-4 rounded-xl border border-[#006039]/25 bg-emerald-50 px-4 py-3 text-sm text-[#004629]"
     >
         <div class="flex items-center gap-3">
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-600 text-white">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#006039] text-white">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.42 0l-3.25-3.25a1 1 0 111.42-1.42l2.54 2.54 6.54-6.54a1 1 0 011.42 0z" clip-rule="evenodd" />
                 </svg>
             </span>
@@ -22,7 +22,7 @@
         <button
             type="button"
             @click="open = false"
-            class="rounded-md p-1 text-teal-700 transition hover:bg-teal-100 hover:text-teal-950"
+            class="rounded-lg p-1 text-[#006039] transition hover:bg-emerald-100 hover:text-[#004629]"
             aria-label="Tutup notifikasi"
         >
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">

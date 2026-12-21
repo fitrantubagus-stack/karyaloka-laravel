@@ -32,6 +32,7 @@
                 id="email"
                 type="email"
                 name="email"
+                value="{{ old('email') }}"
                 x-model="email"
                 required
                 autofocus

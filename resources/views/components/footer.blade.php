@@ -1,4 +1,4 @@
-<footer class="mt-10 border-t border-[#006039]/12 pt-5 text-xs text-slate-600">
+<footer class="mt-10 border-t border-[#006039]/[0.12] pt-5 text-xs text-slate-600">
     <div class="flex flex-col items-center justify-between gap-2 sm:flex-row">
         <div class="flex items-center gap-2">
             <span class="font-display font-semibold text-[#006039]">KaryaLoka</span>

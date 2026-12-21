@@ -25,6 +25,8 @@ class ProductCrudTest extends TestCase
             ->assertSee('Selamat datang')
             ->assertSee('kembali!')
             ->assertSee('Isi Akun Demo')
+            ->assertDontSee('HOROLOGY STUDIO')
+            ->assertSee('role="tab"', false)
             ->assertSee('watch-crimson-crow.jpg')
             ->assertSee('watch-emerald-wave.jpg')
             ->assertSee('watch-indigo-mecha.jpg');

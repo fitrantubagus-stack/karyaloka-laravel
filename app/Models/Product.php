@@ -36,7 +36,13 @@ class Product extends Model
 
     public function getFotoUrlAttribute(): string
     {
-        return asset('storage/' . ($this->foto ?: 'noimage.svg'));
+        $foto = $this->foto ?: 'noimage.svg';
+
+        if (! file_exists(public_path('storage/' . $foto)) && file_exists(public_path('images/' . $foto))) {
+            return asset('images/' . $foto);
+        }
+
+        return asset('storage/' . $foto);
     }
 
     public function getFormattedHargaAttribute(): string

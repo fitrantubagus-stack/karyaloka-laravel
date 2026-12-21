@@ -207,7 +207,7 @@
 
                 <!-- Bottom Operator Profile Card -->
                 <div class="border-t border-slate-100 p-4">
-                    <div class="flex items-center justify-between rounded-xl border border-[#006039]/12 bg-[#F5F8F6] p-3">
+                    <div class="flex items-center justify-between rounded-xl border border-[#006039]/[0.12] bg-[#F5F8F6] p-3">
                         <div class="flex min-w-0 items-center gap-2.5">
                             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#006039] font-display text-xs font-bold text-white ring-2 ring-[#A37E2C]/35">
                                 {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
@@ -267,7 +267,7 @@
                             <path d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
-                    <x-application-logo :subtitle="null" />
+                    <x-application-logo :subtitle="''" />
                     <a href="{{ route('products.create') }}" class="rounded-lg bg-[#006039] px-3 py-1.5 text-xs font-semibold text-white">
                         + Baru
                     </a>
@@ -275,7 +275,7 @@
 
                 <!-- Framed Workspace -->
                 <main class="flex-1 p-4 sm:p-6 lg:p-8">
-                    <div class="mx-auto max-w-6xl rounded-2xl border border-[#006039]/12 bg-white/95 p-5 shadow-sm shadow-[#006039]/5 sm:p-8">
+                    <div class="mx-auto max-w-6xl rounded-2xl border border-[#006039]/[0.12] bg-white/95 p-5 shadow-sm shadow-[#006039]/5 sm:p-8">
                         {{ $slot }}
                         <x-footer />
                     </div>

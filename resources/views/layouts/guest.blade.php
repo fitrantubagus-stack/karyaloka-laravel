@@ -20,7 +20,7 @@
                 <!-- Top Brand Row -->
                 <div class="flex items-center justify-between gap-3">
                     <a href="{{ url('/') }}" class="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none">
-                        <x-application-logo :subtitle="null" />
+                        <x-application-logo :subtitle="''" />
                         <span class="inline-flex items-center rounded-full bg-[#E7F3EE] px-3 py-1 text-xs font-semibold text-[#006039] ring-1 ring-[#006039]/15">
                             Admin
                         </span>
@@ -82,6 +82,9 @@
                         goTo(index) {
                             this.active = index;
                             this.start();
+                        },
+                        destroy() {
+                            this.stop();
                         }
                     }"
                     x-init="start()"
@@ -135,7 +138,7 @@
                         </div>
 
                         <!-- Centered Organic White Stage -->
-                        <div class="relative overflow-hidden rounded-[28px] border-[1.5px] border-[#142023]/12 bg-white p-4 shadow-xl shadow-[#006039]/10">
+                        <div class="relative overflow-hidden rounded-[28px] border-[1.5px] border-[#142023]/[0.12] bg-white p-4 shadow-xl shadow-[#006039]/10">
                             <!-- Carousel Image Viewport -->
                             <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#142023]">
                                 <template x-for="(slide, index) in slides" :key="index">
@@ -164,7 +167,7 @@
                             </div>
 
                             <!-- Slide Caption -->
-                            <div class="px-2 pb-2 pt-4 text-center">
+                            <div class="px-2 pb-10 pt-4 text-center">
                                 <h2
                                     class="font-display text-lg font-bold tracking-tight text-[#142023]"
                                     x-text="slides[active].title"
@@ -177,7 +180,7 @@
                         </div>
 
                         <!-- Bottom-Right Floating Stat Card -->
-                        <div class="absolute -bottom-6 -right-5 z-20 flex items-center gap-3 rounded-2xl border-[1.5px] border-[#142023] bg-white/95 px-4 py-2.5 shadow-[2px_2px_0_#142023]">
+                        <div class="absolute -bottom-7 -right-4 z-20 flex items-center gap-3 rounded-2xl border-[1.5px] border-[#142023] bg-white/95 px-4 py-2.5 shadow-[2px_2px_0_#142023]">
                             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-[#A37E2C]">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -191,10 +194,11 @@
                     </div>
 
                     <!-- 3 Clickable Pill-Dot Indicators -->
-                    <div class="relative z-10 mt-12 flex items-center justify-center gap-2" role="tablist" aria-label="Pilih slide jam tangan">
+                    <div class="relative z-10 mt-14 flex items-center justify-center gap-2" role="tablist" aria-label="Pilih slide jam tangan">
                         <template x-for="(slide, index) in slides" :key="index">
                             <button
                                 type="button"
+                                role="tab"
                                 @click="goTo(index)"
                                 :aria-label="'Tampilkan ' + slide.title"
                                 :aria-selected="active === index"

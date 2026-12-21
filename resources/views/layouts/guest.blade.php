@@ -62,7 +62,7 @@
                     {{ $slot }}
                 </div>
 
-                <p class="mt-6 font-mono text-[11px] text-slate-500">
+                <p class="mt-6 font-mono text-[11px] text-slate-600">
                     &copy; {{ date('Y') }} KaryaLoka · Panel Operator Katalog
                 </p>
             </div>

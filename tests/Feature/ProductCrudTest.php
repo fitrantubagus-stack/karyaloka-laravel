@@ -137,4 +137,32 @@ class ProductCrudTest extends TestCase
         $this->assertDatabaseCount('products', 0);
         Storage::disk('public')->assertExists('seed-parka.jpg');
     }
+
+    public function test_low_stock_filter_is_preserved_in_search_form_and_filters_accurately(): void
+    {
+        $user = User::factory()->create();
+        Product::create([
+            'nama' => 'Hoodie Stok Rendah',
+            'kategori' => 'Essentials',
+            'harga' => 479000,
+            'stok' => 3,
+            'deskripsi' => 'Menipis',
+            'foto' => 'seed-hoodie.jpg',
+        ]);
+        Product::create([
+            'nama' => 'Hoodie Stok Aman',
+            'kategori' => 'Essentials',
+            'harga' => 479000,
+            'stok' => 25,
+            'deskripsi' => 'Aman',
+            'foto' => 'seed-hoodie.jpg',
+        ]);
+
+        $this->actingAs($user)
+            ->get('/products?stok=menipis&q=Hoodie')
+            ->assertOk()
+            ->assertSee('Hoodie Stok Rendah')
+            ->assertDontSee('Hoodie Stok Aman')
+            ->assertSee('<input type="hidden" name="stok" value="menipis">', false);
+    }
 }

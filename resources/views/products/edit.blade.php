@@ -43,6 +43,9 @@
                 previewFile(event) {
                     const file = event.target.files[0];
                     if (file) {
+                        if (this.imageUrl.startsWith('blob:')) {
+                            URL.revokeObjectURL(this.imageUrl);
+                        }
                         this.imageUrl = URL.createObjectURL(file);
                     }
                 }
@@ -185,13 +188,14 @@
                                 x-text="kategori"
                             ></span>
                             <span
-                                class="absolute right-3 top-3 rounded-lg border border-emerald-200 bg-emerald-50/95 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#004629] tabular-nums"
+                                :class="Number(stok || 0) <= 5 ? 'bg-rose-600 text-white border-rose-600' : 'border-emerald-200 bg-emerald-50/95 text-[#004629]'"
+                                class="absolute right-3 top-3 rounded-lg border px-2.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums"
                                 x-text="'Stok ' + (stok || 0)"
                             ></span>
                         </div>
                         <div class="p-4">
-                            <p class="font-display text-base font-bold text-slate-900" x-text="nama"></p>
-                            <p class="mt-1 font-mono text-lg font-bold text-[#006039] tabular-nums" x-text="'Rp ' + harga"></p>
+                            <p class="font-display text-base font-bold text-slate-900" x-text="nama || 'Nama produk'"></p>
+                            <p class="mt-1 font-mono text-lg font-bold text-[#006039] tabular-nums" x-text="harga ? 'Rp ' + harga : 'Rp 0'"></p>
                         </div>
                     </div>
                 </div>

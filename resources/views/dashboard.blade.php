@@ -37,7 +37,7 @@
             <div class="flex flex-col justify-between gap-3 rounded-2xl border border-amber-300/90 bg-amber-50 px-4 py-3.5 sm:flex-row sm:items-center">
                 <div class="flex items-start gap-3 sm:items-center">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-200/80 text-amber-900">
-                        <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
                             <path d="M12 9v4m0 4h.01"/>
                         </svg>
@@ -53,7 +53,7 @@
                 </div>
                 <a
                     href="{{ route('products.index', ['stok' => 'menipis']) }}"
-                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-amber-700"
+                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-amber-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-amber-800"
                 >
                     Tinjau Stok Menipis
                     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -67,7 +67,7 @@
         <div class="flex flex-col justify-between gap-3 rounded-2xl border border-[#006039]/25 bg-emerald-50/80 px-4 py-3.5 sm:flex-row sm:items-center">
             <div class="flex items-start gap-3 sm:items-center">
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#006039] text-white">
-                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 6L9 17l-5-5"/>
                     </svg>
                 </span>
@@ -99,7 +99,7 @@
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs font-semibold text-rose-900">Stok Menipis (&le; 5)</p>
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-700 ring-1 ring-rose-200/80">
-                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
                         <path d="M12 9v4m0 4h.01"/>
                     </svg>
@@ -117,7 +117,7 @@
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs font-semibold text-[#004629]">Total SKU Produk</p>
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[#006039] ring-1 ring-emerald-200/80">
-                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                     </svg>
                 </span>
@@ -131,7 +131,7 @@
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs font-semibold text-sky-900">Total Unit Stok</p>
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-700 ring-1 ring-sky-200/80">
-                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 3h18v18H3zM3 9h18M9 21V9"/>
                     </svg>
                 </span>
@@ -145,7 +145,7 @@
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs font-semibold text-amber-950">Estimasi Nilai Katalog</p>
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[#8A6820] ring-1 ring-amber-200/80">
-                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9"/>
                         <path d="M12 7v10M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3H15"/>
                     </svg>
@@ -190,7 +190,7 @@
                         <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                             <div
                                 class="h-full rounded-full bg-[#006039] transition-all duration-500"
-                                style="width: {{ max($percent, 4) }}%"
+                                style="width: {{ $cat['total_stok'] > 0 ? max($percent, 4) : 0 }}%"
                             ></div>
                         </div>
                     </div>

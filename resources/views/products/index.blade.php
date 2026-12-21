@@ -5,7 +5,7 @@
 
     <div
         x-data="{
-            viewMode: localStorage.getItem('karyaloka_products_view') || 'grid',
+            viewMode: ['grid', 'table'].includes(localStorage.getItem('karyaloka_products_view')) ? localStorage.getItem('karyaloka_products_view') : 'grid',
             setView(mode) {
                 this.viewMode = mode;
                 localStorage.setItem('karyaloka_products_view', mode);
@@ -36,7 +36,7 @@
                         type="button"
                         @click="setView('grid')"
                         :aria-pressed="viewMode === 'grid'"
-                        :class="viewMode === 'grid' ? 'bg-[#006039] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                        :class="viewMode === 'grid' ? 'bg-[#006039] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'"
                         class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition"
                     >
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -51,7 +51,7 @@
                         type="button"
                         @click="setView('table')"
                         :aria-pressed="viewMode === 'table'"
-                        :class="viewMode === 'table' ? 'bg-[#006039] text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'"
+                        :class="viewMode === 'table' ? 'bg-[#006039] text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'"
                         class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition"
                     >
                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,6 +75,9 @@
 
         <!-- Filter & Search Bar -->
         <form method="GET" action="{{ route('products.index') }}" class="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-slate-50/80 p-3.5 sm:flex-row sm:items-center">
+            @if ($filterStok !== '')
+                <input type="hidden" name="stok" value="{{ $filterStok }}">
+            @endif
             <div class="relative flex-1">
                 <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                     <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
@@ -194,7 +197,7 @@
             </div>
 
             <!-- TABLE VIEW -->
-            <div x-show="viewMode === 'table'" style="display: none;" class="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
+            <div x-show="viewMode === 'table'" x-cloak class="mt-6 overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
                         <thead class="bg-slate-50/90 text-[11px] font-semibold uppercase tracking-wider text-slate-600">

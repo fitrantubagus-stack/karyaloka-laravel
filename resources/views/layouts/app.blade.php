@@ -55,7 +55,7 @@
                 x-show="sidebarOpen"
                 x-transition.opacity
                 @click="sidebarOpen = false"
-                class="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs lg:hidden"
+                class="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-sm lg:hidden"
                 style="display: none;"
             ></div>
 
@@ -92,7 +92,7 @@
                                 class="group flex items-center justify-between rounded-xl px-2.5 py-2 text-sm font-semibold transition {{ $isDashboard ? 'bg-[#006039]/10 text-[#004629] ring-1 ring-[#006039]/20' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isDashboard ? 'bg-[#006039] text-white shadow-xs' : 'bg-emerald-100/90 text-[#006039] group-hover:bg-emerald-200/80' }}">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isDashboard ? 'bg-[#006039] text-white shadow-sm' : 'bg-emerald-100/90 text-[#006039] group-hover:bg-emerald-200/80' }}">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                             <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.18"/>
                                             <rect x="14" y="3" width="7" height="7" rx="1.5"/>
@@ -123,7 +123,7 @@
                                 class="group flex items-center justify-between rounded-xl px-2.5 py-2 text-sm font-semibold transition {{ $isAllProducts ? 'bg-[#006039]/10 text-[#004629] ring-1 ring-[#006039]/20' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isAllProducts ? 'bg-[#127749] text-white shadow-xs' : 'bg-teal-100/90 text-teal-700 group-hover:bg-teal-200/80' }}">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isAllProducts ? 'bg-[#127749] text-white shadow-sm' : 'bg-teal-100/90 text-teal-700 group-hover:bg-teal-200/80' }}">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" fill="currentColor" fill-opacity="0.14"/>
                                         </svg>
@@ -140,7 +140,7 @@
                                 class="group flex items-center justify-between rounded-xl px-2.5 py-2 text-sm font-semibold transition {{ $isCreateProduct ? 'bg-sky-50 text-sky-900 ring-1 ring-sky-200' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isCreateProduct ? 'bg-sky-600 text-white shadow-xs' : 'bg-sky-100/90 text-sky-700 group-hover:bg-sky-200/80' }}">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isCreateProduct ? 'bg-sky-600 text-white shadow-sm' : 'bg-sky-100/90 text-sky-700 group-hover:bg-sky-200/80' }}">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                             <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/>
                                             <path d="M12 8v8M8 12h8"/>
@@ -155,7 +155,7 @@
                                 class="group flex items-center justify-between rounded-xl px-2.5 py-2 text-sm font-semibold transition {{ $isLowStock ? 'bg-amber-50 text-amber-950 ring-1 ring-amber-300/80' : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900' }}"
                             >
                                 <span class="flex items-center gap-3">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isLowStock ? 'bg-amber-500 text-white shadow-xs' : 'bg-amber-100/90 text-amber-700 group-hover:bg-amber-200/80' }}">
+                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition {{ $isLowStock ? 'bg-amber-600 text-white shadow-sm' : 'bg-amber-100/90 text-amber-700 group-hover:bg-amber-200/80' }}">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="currentColor" fill-opacity="0.16"/>
                                             <path d="M12 9v4m0 4h.01"/>

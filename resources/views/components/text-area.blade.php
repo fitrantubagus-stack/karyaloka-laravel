@@ -3,6 +3,6 @@
 <textarea
     {{ $disabled ? 'disabled' : '' }}
     {!! $attributes->merge([
-        'class' => 'block w-full rounded-lg border-zinc-300 bg-white text-sm text-ink placeholder-zinc-400 shadow-none transition focus:border-ink focus:ring-1 focus:ring-ink'
+        'class' => 'block w-full rounded-xl border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-500 shadow-none transition focus:border-[#006039] focus:ring-1 focus:ring-[#006039]'
     ]) !!}
 >{{ $slot }}</textarea>

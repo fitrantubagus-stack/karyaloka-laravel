@@ -22,6 +22,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ isset($title) ? $title . ' — KaryaLoka Horology' : 'Dashboard — KaryaLoka Horology' }}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=kl2">
+        <link rel="alternate icon" href="{{ asset('favicon.svg') }}?v=kl2">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -15,12 +15,11 @@ class ProductController extends Controller
         'noimage.png',
         'noimage.svg',
         'watch-cosmic-sorcerer.jpg',
-        'watch-crimson-crow.jpg',
-        'watch-emerald-wave.jpg',
-        'watch-indigo-mecha.jpg',
         'watch-kuromi-charm.jpg',
         'watch-ninja-fox.jpg',
         'watch-obsidian-shinobi.jpg',
+        'watch-sun-pirate.jpg',
+        'watch-tanjiro-blade.jpg',
     ];
 
     public function dashboard(): View

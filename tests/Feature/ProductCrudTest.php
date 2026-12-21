@@ -29,9 +29,9 @@ class ProductCrudTest extends TestCase
             ->assertSee('role="tab"', false)
             ->assertSee('watch-obsidian-shinobi.jpg')
             ->assertSee('watch-kuromi-charm.jpg')
-            ->assertSee('watch-crimson-crow.jpg')
-            ->assertSee('watch-emerald-wave.jpg')
-            ->assertSee('watch-indigo-mecha.jpg');
+            ->assertSee('watch-ninja-fox.jpg')
+            ->assertSee('watch-tanjiro-blade.jpg')
+            ->assertSee('watch-sun-pirate.jpg');
     }
 
     public function test_authenticated_user_can_view_search_and_filter_products(): void
@@ -119,7 +119,7 @@ class ProductCrudTest extends TestCase
             'harga' => 4850000,
             'stok' => 4,
             'deskripsi' => 'Seiko NH35 edisi 500 pcs.',
-            'foto' => 'watch-crimson-crow.jpg',
+            'foto' => 'watch-tanjiro-blade.jpg',
         ]);
 
         $this->actingAs($user)
@@ -134,7 +134,7 @@ class ProductCrudTest extends TestCase
     public function test_deleting_product_with_protected_seed_jpg_does_not_delete_seed_file(): void
     {
         Storage::fake('public');
-        Storage::disk('public')->put('watch-crimson-crow.jpg', 'fake-image-content');
+        Storage::disk('public')->put('watch-tanjiro-blade.jpg', 'fake-image-content');
         Storage::disk('public')->put('watch-kuromi-charm.jpg', 'fake-kuromi-content');
 
         $user = User::factory()->create();
@@ -144,7 +144,7 @@ class ProductCrudTest extends TestCase
             'harga' => 4850000,
             'stok' => 10,
             'deskripsi' => 'Protected seed image test.',
-            'foto' => 'watch-crimson-crow.jpg',
+            'foto' => 'watch-tanjiro-blade.jpg',
         ]);
         $kuromi = Product::create([
             'nama' => 'Seeded Kuromi Watch',
@@ -164,7 +164,7 @@ class ProductCrudTest extends TestCase
             ->assertRedirect('/products');
 
         $this->assertDatabaseCount('products', 0);
-        Storage::disk('public')->assertExists('watch-crimson-crow.jpg');
+        Storage::disk('public')->assertExists('watch-tanjiro-blade.jpg');
         Storage::disk('public')->assertExists('watch-kuromi-charm.jpg');
     }
 
@@ -177,7 +177,7 @@ class ProductCrudTest extends TestCase
             'harga' => 5490000,
             'stok' => 3,
             'deskripsi' => 'Menipis',
-            'foto' => 'watch-emerald-wave.jpg',
+            'foto' => 'watch-sun-pirate.jpg',
         ]);
         Product::create([
             'nama' => 'Diver Stok Aman',
@@ -185,7 +185,7 @@ class ProductCrudTest extends TestCase
             'harga' => 5490000,
             'stok' => 25,
             'deskripsi' => 'Aman',
-            'foto' => 'watch-emerald-wave.jpg',
+            'foto' => 'watch-sun-pirate.jpg',
         ]);
 
         $this->actingAs($user)

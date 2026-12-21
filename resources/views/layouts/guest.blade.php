@@ -6,6 +6,8 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>Masuk — KaryaLoka Horology</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=kl2">
+        <link rel="alternate icon" href="{{ asset('favicon.svg') }}?v=kl2">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,22 +61,22 @@
                                 subtitle: 'Kolaborasi resmi Kuromi dengan dial ungu-hitam ikonik, charm tengkorak pink, dan kaca safir.'
                             },
                             {
-                                image: '{{ asset('images/watch-crimson-crow.jpg') }}',
-                                badge: 'Limited Collab · #001/500',
-                                title: 'Karasu Crimson Sharingan — Auto',
-                                subtitle: 'Dial enamel merah tua bergaya katana dengan mesin otomatis Jepang 24-jewel dan kaca safir.'
+                                image: '{{ asset('images/watch-ninja-fox.jpg') }}',
+                                badge: 'Nine-Tails Collab · #001/300',
+                                title: 'Kurama Kitsune Chakra — Chrono',
+                                subtitle: 'Dial karakter rubah ekor sembilan dengan bezel hitam-oranye dan strap resin grafis tahan air 100M.'
                             },
                             {
-                                image: '{{ asset('images/watch-emerald-wave.jpg') }}',
-                                badge: 'Hashira Diver · 200M',
-                                title: 'Demon Slayer Emerald Hashira',
-                                subtitle: 'Ukiran ombak dial zamrud dengan bezel keramik bercahaya lume untuk ketangguhan harian.'
+                                image: '{{ asset('images/watch-tanjiro-blade.jpg') }}',
+                                badge: 'Demon Swordsman · Diver',
+                                title: 'Tanjiro Hinokami Checkered',
+                                subtitle: 'Ilustrasi pendekar tebasan air-api pada dial penuh dengan strap motif kotak hijau-hitam khas haori.'
                             },
                             {
-                                image: '{{ asset('images/watch-indigo-mecha.jpg') }}',
-                                badge: 'Eva Unit-01 · Chrono',
-                                title: 'Eva Unit-01 Indigo Mecha',
-                                subtitle: 'Kronograf presisi berinspirasi kokpit mecha dengan sub-dial berlapis dan tali baja 316L.'
+                                image: '{{ asset('images/watch-sun-pirate.jpg') }}',
+                                badge: 'Straw-Hat · Automatic',
+                                title: 'Gear-5 Sun Pirate Cloud',
+                                subtitle: 'Case champagne-gold dengan ilustrasi kapten topi jerami di tengah awan petir dan strap motif awan.'
                             }
                         ],
                         start() {

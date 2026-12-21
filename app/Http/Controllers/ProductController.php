@@ -25,11 +25,47 @@ class ProductController extends Controller
         'seed-vest.svg',
     ];
 
+    public function dashboard(): View
+    {
+        $totalProduk = Product::count();
+        $totalStok = (int) Product::sum('stok');
+        $nilaiKatalog = (int) Product::selectRaw('COALESCE(SUM(harga * stok), 0) as total')->value('total');
+        $stokMenipisCount = Product::where('stok', '<=', 5)->count();
+
+        $categoryBreakdown = collect(Product::CATEGORIES)->map(function (string $cat) {
+            $items = Product::where('kategori', $cat)->get();
+            return [
+                'nama' => $cat,
+                'jumlah_sku' => $items->count(),
+                'total_stok' => (int) $items->sum('stok'),
+                'nilai' => (int) $items->sum(fn ($p) => $p->harga * $p->stok),
+            ];
+        });
+
+        $maxStokCat = max(1, (int) $categoryBreakdown->max('total_stok'));
+        $lowStockProducts = Product::where('stok', '<=', 8)->orderBy('stok', 'asc')->take(5)->get();
+        $recentProducts = Product::latest()->take(4)->get();
+
+        return view('dashboard', [
+            'stats' => [
+                'totalProduk' => $totalProduk,
+                'totalStok' => $totalStok,
+                'nilaiKatalog' => $nilaiKatalog,
+                'stokMenipis' => $stokMenipisCount,
+            ],
+            'categoryBreakdown' => $categoryBreakdown,
+            'maxStokCat' => $maxStokCat,
+            'lowStockProducts' => $lowStockProducts,
+            'recentProducts' => $recentProducts,
+        ]);
+    }
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
         $kategori = trim((string) $request->query('kategori', ''));
         $sort = (string) $request->query('sort', 'terbaru');
+        $filterStok = (string) $request->query('stok', '');
 
         $query = Product::query();
 
@@ -43,6 +79,10 @@ class ProductController extends Controller
 
         if ($kategori !== '' && in_array($kategori, Product::CATEGORIES, true)) {
             $query->where('kategori', $kategori);
+        }
+
+        if ($filterStok === 'menipis') {
+            $query->where('stok', '<=', 5);
         }
 
         match ($sort) {
@@ -65,6 +105,7 @@ class ProductController extends Controller
             'search' => $search,
             'selectedKategori' => $kategori,
             'selectedSort' => $sort,
+            'filterStok' => $filterStok,
             'stats' => [
                 'totalProduk' => $totalProduk,
                 'totalStok' => $totalStok,

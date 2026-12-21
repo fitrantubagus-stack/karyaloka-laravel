@@ -4,10 +4,24 @@
 
 @layer base {
     body {
-        background-color: #FAFAFA;
-        color: #09090B;
+        background-color: #EEF3F1;
+        color: #0F172A;
         font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
+}
+
+.bg-editorial-grid {
+    background-color: #EEF3F1;
+    background-image: radial-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.bg-emerald-grid {
+    background-color: #064E3B;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
 }
 
 .tabular-nums {

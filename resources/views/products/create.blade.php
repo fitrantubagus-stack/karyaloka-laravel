@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="title">Tambah Produk</x-slot>
 
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div>
         <!-- Breadcrumb & Header -->
-        <div class="mb-6 flex flex-col justify-between gap-3 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end">
+        <div class="mb-6 flex flex-col justify-between gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-end">
             <div>
-                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-ink">
+                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-emerald-700">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
                     </svg>
@@ -49,7 +49,7 @@
                         type="text"
                         x-model="nama"
                         required
-                        placeholder="Contoh: PAKEIN Field Parka — Olive Slate"
+                        placeholder="Contoh: KaryaLoka Field Parka — Olive Slate"
                         class="mt-1.5 block w-full rounded-lg border-zinc-300 text-sm text-ink placeholder-zinc-400 shadow-none focus:border-ink focus:ring-1 focus:ring-ink"
                     />
                     <x-input-error :messages="$errors->get('nama')" class="mt-1.5" />
@@ -151,7 +151,7 @@
                     </a>
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                        class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-900/15 transition hover:bg-emerald-800"
                     >
                         Simpan Produk
                     </button>

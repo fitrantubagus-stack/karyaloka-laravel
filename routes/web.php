@@ -7,15 +7,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return Auth::check()
-        ? redirect()->route('products.index')
+        ? redirect()->route('dashboard')
         : redirect()->route('login');
 });
 
-Route::get('/dashboard', function () {
-    return redirect()->route('products.index');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [ProductController::class, 'dashboard'])->name('dashboard');
+
     Route::get('/products', [ProductController::class, 'index'])->name('products.index');
     Route::get('/products/create', [ProductController::class, 'create'])->name('products.create');
     Route::post('/products', [ProductController::class, 'store'])->name('products.store');

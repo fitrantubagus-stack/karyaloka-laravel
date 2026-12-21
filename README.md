@@ -1,18 +1,15 @@
-# STOKIN — Aplikasi Manajemen Katalog & Inventaris Produk (Laravel CRUD)
+# KaryaLoka — Panel Operator Katalog & Inventaris Produk (Laravel CRUD)
 
-**STOKIN** adalah aplikasi web full-stack manajemen katalog & inventaris produk untuk brand everyday-carry **PAKEIN**, dibangun dengan **Laravel 12**, **Laravel Breeze (Blade + Alpine.js)**, **Tailwind CSS**, dan **`@alpinejs/mask`** sebagai bagian dari Tes Kemampuan Web Developer — Funtasya Academy.
+**KaryaLoka** adalah aplikasi web full-stack manajemen katalog & inventaris produk lokal berbasis **Laravel 12**, **Laravel Breeze (Blade + Alpine.js)**, **Tailwind CSS**, dan **`@alpinejs/mask`** untuk Tes Kemampuan Web Developer — Funtasya Academy.
 
 ## Fitur Utama
-- **Autentikasi Lengkap (Laravel Breeze):** Login, Register, Profile, Logout, dilengkapi tombol cepat **Isi Akun Demo** di halaman Login.
-- **Ringkasan KPI Inventaris:** Total SKU Produk, Total Unit Stok, Estimasi Nilai Katalog (`Rp`), dan indikator Stok Menipis (`<= 5`) dengan angka `tabular-nums`.
-- **Katalog Produk (Read + Pagination + Filter):** Grid responsif 3 kolom, pencarian real-time (`q`), filter kategori, pengurutan (Terbaru / Termurah / Termahal / Stok), dan pagination.
-- **Tambah Produk (Create + Upload Foto + Live Preview):** Layout 2 kolom dengan validasi server-side, input harga otomatis terformat Rupiah (`@alpinejs/mask`), dan pratinjau kartu produk real-time via Alpine.js.
-- **Edit Produk (Update + Pembersihan Foto Lama):** Route Model Binding, ganti foto opsional dengan penghapusan otomatis foto lama di `storage/app/public`.
-- **Hapus Produk (Delete + Modal Konfirmasi):** Modal konfirmasi sebelum hapus beserta proteksi file bawaan (`noimage.svg` / gambar seeder).
-- **Notifikasi Alert Interaktif:** Dismissible alert menggunakan Alpine.js.
+- **Sidebar Navigasi Lengkap + Badge Kategori:** Navigasi terkelompok (*Ringkasan Dasbor*, *Semua Produk*, *Tambah Produk*, *Stok Menipis*, serta filter cepat per kategori dengan badge jumlah SKU real-time) & responsif di mobile.
+- **Ringkasan Dasbor & Visualisasi:** 4 kartu KPI berwarna lembut (*Total SKU*, *Total Unit Stok*, *Stok Menipis*, *Estimasi Nilai Katalog*), grafik batang distribusi stok per kategori, daftar prioritas restock, dan strip produk terbaru.
+- **Autentikasi Split-Screen (Laravel Breeze):** Login, Register, Profile, Logout + tombol cepat **Isi Akun Demo**.
+- **CRUD Produk Lengkap (8 Materi Wajib):** Read + Search + Filter Kategori + Sort + Pagination, Create + Validasi + Upload Foto + Live Preview Alpine.js + **Input Masking Rupiah (`@alpinejs/mask`)**, Edit + Pembersihan Foto Lama, dan Delete + Modal Konfirmasi + Proteksi File Bawaan.
 
 ## Akun Demo (Hasil Seeder)
-- **Email:** `admin@stokin.id`
+- **Email:** `admin@karyaloka.id`
 - **Password:** `password`
 
 ## Cara Menjalankan di Lokal
@@ -26,9 +23,4 @@ npm install
 npm run build
 php artisan serve
 ```
-Buka `http://127.0.0.1:8000` di browser, lalu klik **Isi Akun Demo** dan **Masuk**.
-
-## Menjalankan Pengujian Otomatis
-```bash
-php artisan test --filter=ProductCrudTest
-```
+Buka `http://127.0.0.1:8000` di browser, klik **Isi Akun Demo**, lalu klik **Masuk ke Dasbor**.

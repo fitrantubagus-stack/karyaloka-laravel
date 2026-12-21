@@ -12,9 +12,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@stokin.id'],
+            ['email' => 'admin@karyaloka.id'],
             [
-                'name' => 'Admin STOKIN',
+                'name' => 'Operator KaryaLoka',
                 'password' => Hash::make('password'),
                 'email_verified_at' => now(),
             ]
@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 
         $samples = [
             [
-                'nama' => 'PAKEIN Field Parka — Olive Slate',
+                'nama' => 'KaryaLoka Field Parka — Olive Slate',
                 'kategori' => 'Outerwear',
                 'harga' => 649000,
                 'stok' => 14,
@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-parka.svg',
             ],
             [
-                'nama' => 'PAKEIN Transit Sling 4L — Charcoal',
+                'nama' => 'KaryaLoka Transit Sling 4L — Charcoal',
                 'kategori' => 'Tas & Carry',
                 'harga' => 389000,
                 'stok' => 22,
@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-sling.svg',
             ],
             [
-                'nama' => 'PAKEIN Slim Card Wallet — Terracotta',
+                'nama' => 'KaryaLoka Slim Card Wallet — Terracotta',
                 'kategori' => 'Aksesori',
                 'harga' => 219000,
                 'stok' => 31,
@@ -46,7 +46,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-wallet.svg',
             ],
             [
-                'nama' => 'PAKEIN Daily Tote 16L — Warm Sand',
+                'nama' => 'KaryaLoka Daily Tote 16L — Warm Sand',
                 'kategori' => 'Tas & Carry',
                 'harga' => 429000,
                 'stok' => 9,
@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-tote.svg',
             ],
             [
-                'nama' => 'PAKEIN Heavyweight Hoodie — Ink Black',
+                'nama' => 'KaryaLoka Heavyweight Hoodie — Ink Black',
                 'kategori' => 'Essentials',
                 'harga' => 479000,
                 'stok' => 4,
@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-hoodie.svg',
             ],
             [
-                'nama' => 'PAKEIN Low-Top Runner — Bone',
+                'nama' => 'KaryaLoka Low-Top Runner — Bone',
                 'kategori' => 'Footwear',
                 'harga' => 789000,
                 'stok' => 7,
@@ -70,7 +70,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-sneaker.svg',
             ],
             [
-                'nama' => 'PAKEIN 6-Panel Nylon Cap — Forest',
+                'nama' => 'KaryaLoka 6-Panel Nylon Cap — Forest',
                 'kategori' => 'Aksesori',
                 'harga' => 159000,
                 'stok' => 18,
@@ -78,7 +78,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-cap.svg',
             ],
             [
-                'nama' => 'PAKEIN Commuter Pack 22L — Matte Black',
+                'nama' => 'KaryaLoka Commuter Pack 22L — Matte Black',
                 'kategori' => 'Tas & Carry',
                 'harga' => 899000,
                 'stok' => 3,
@@ -86,7 +86,7 @@ class DatabaseSeeder extends Seeder
                 'foto' => 'seed-backpack.svg',
             ],
             [
-                'nama' => 'PAKEIN Utility Vest — Stone Gray',
+                'nama' => 'KaryaLoka Utility Vest — Stone Gray',
                 'kategori' => 'Outerwear',
                 'harga' => 529000,
                 'stok' => 11,

@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="title">Edit Produk</x-slot>
 
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div>
         <!-- Breadcrumb & Header -->
-        <div class="mb-6 flex flex-col justify-between gap-3 border-b border-zinc-200 pb-5 sm:flex-row sm:items-end">
+        <div class="mb-6 flex flex-col justify-between gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-end">
             <div>
-                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-ink">
+                <a href="{{ route('products.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-emerald-700">
                     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M17 10a.75.75 0 01-.75.75H5.612l4.158 3.96a.75.75 0 11-1.04 1.08l-5.5-5.25a.75.75 0 010-1.08l5.5-5.25a.75.75 0 111.04 1.08L5.612 9.25H16.25A.75.75 0 0117 10z" clip-rule="evenodd" />
                     </svg>
@@ -13,7 +13,7 @@
                 </a>
                 <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-ink">Edit Produk</h1>
                 <p class="mt-1 font-mono text-xs text-zinc-400">
-                    #SKU-{{ str_pad((string) $product->id, 4, '0', STR_PAD_LEFT) }} · Terakhir diperbarui {{ $product->updated_at->diffForHumans() }}
+                    #KL-{{ str_pad((string) $product->id, 4, '0', STR_PAD_LEFT) }} · Terakhir diperbarui {{ $product->updated_at->diffForHumans() }}
                 </p>
             </div>
 
@@ -162,7 +162,7 @@
                     </a>
                     <button
                         type="submit"
-                        class="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800"
+                        class="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-900/15 transition hover:bg-emerald-800"
                     >
                         Simpan Perubahan
                     </button>
@@ -209,7 +209,7 @@
                 </h2>
 
                 <p class="mt-2 text-sm text-zinc-500">
-                    Produk ini beserta file fotonya akan dihapus secara permanen dari katalog STOKIN. Tindakan ini tidak dapat dibatalkan.
+                    Produk ini beserta file fotonya akan dihapus secara permanen dari katalog KaryaLoka. Tindakan ini tidak dapat dibatalkan.
                 </p>
 
                 <div class="mt-6 flex justify-end gap-3">

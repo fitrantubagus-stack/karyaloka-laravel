@@ -11,7 +11,7 @@
                     </svg>
                     Kembali ke Katalog
                 </a>
-                <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900">Tambah Produk Baru</h1>
+                <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900">Tambah Produk Baru</h2>
                 <p class="mt-1 text-sm text-slate-600">Lengkapi detail produk dan unggah foto studio dengan pratinjau langsung.</p>
             </div>
         </div>

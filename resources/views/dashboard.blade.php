@@ -32,8 +32,11 @@
                     Katalog Operasional Aktif &middot; Ringkasan Dasbor KaryaLoka
                 </span>
 
+                @php
+                    $firstName = explode(' ', trim((string) (Auth::user()?->name ?? 'Operator')))[0] ?: 'Operator';
+                @endphp
                 <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-[#142023] sm:text-3xl">
-                    Halo, <span class="text-[#007D85]">Operator!</span>
+                    Halo, <span class="text-[#007D85]">{{ $firstName }}!</span>
                 </h2>
 
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">
@@ -131,7 +134,7 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             <!-- Card 1: Solid #007D85 Featured Card -->
             <a
                 href="{{ route('products.index') }}"
@@ -205,8 +208,8 @@
             </div>
 
             <!-- Card 3: White Card — Nilai Katalog -->
-            <div class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6">
-                <div class="relative z-10 max-w-[76%]">
+            <div class="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 md:col-span-2 xl:col-span-1">
+                <div class="relative z-10 pr-16 xl:pr-20">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F5F6] text-[#007D85]">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
@@ -214,7 +217,7 @@
                         </svg>
                     </span>
                     <p class="mt-4 text-xs font-semibold text-slate-500">Nilai Katalog</p>
-                    <p class="mt-1 font-display text-2xl font-bold tracking-tight text-[#142023] tabular-nums sm:text-[26px]">
+                    <p class="mt-1 whitespace-nowrap font-display text-2xl font-bold tracking-tight text-[#142023] tabular-nums">
                         Rp {{ number_format($stats['nilaiKatalog'], 0, ',', '.') }}
                     </p>
                     <p class="mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold {{ $stats['stokMenipis'] > 0 ? 'bg-rose-50 text-rose-700' : 'bg-[#E6F5F6] text-[#007D85]' }}">
@@ -224,7 +227,7 @@
 
                 <!-- Two-Tone Line-Art Tag / Vault Illustration Bottom-Right -->
                 <svg
-                    class="pointer-events-none absolute -bottom-2 -right-2 h-24 w-24"
+                    class="pointer-events-none absolute -bottom-2 -right-2 h-20 w-20 xl:h-24 xl:w-24"
                     viewBox="0 0 100 100"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -247,7 +250,7 @@
                     <h2 class="font-display text-base font-bold text-[#142023]">Statistik Kategori</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Distribusi unit stok &amp; nilai katalog per lini jam tangan.</p>
                 </div>
-                <span class="rounded-full bg-[#E6F5F6] px-3 py-1 font-mono text-[11px] font-semibold text-[#007D85]">
+                <span class="shrink-0 whitespace-nowrap rounded-full bg-[#E6F5F6] px-3 py-1 font-mono text-[11px] font-semibold text-[#007D85]">
                     {{ count($categoryBreakdown) }} Kategori
                 </span>
             </div>
@@ -300,7 +303,7 @@
                             <img src="{{ $item->foto_url }}" alt="{{ $item->nama }}" class="h-11 w-11 shrink-0 rounded-lg object-cover ring-1 ring-slate-200" />
                             <div class="min-w-0">
                                 <p class="truncate text-xs font-semibold text-[#142023]">{{ $item->nama }}</p>
-                                <p class="font-mono text-[11px] text-slate-500 tabular-nums">{{ $item->formatted_harga }}</p>
+                                <p class="whitespace-nowrap font-mono text-[11px] text-slate-500 tabular-nums">{{ $item->formatted_harga }}</p>
                             </div>
                         </div>
                         <span class="shrink-0 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums {{ $item->stok <= 5 ? 'bg-rose-100 text-rose-700' : 'bg-[#E6F5F6] text-[#007D85]' }}">
@@ -326,7 +329,7 @@
             </a>
         </div>
 
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @foreach ($recentProducts as $product)
                 <a
                     href="{{ route('products.edit', $product) }}"
@@ -338,9 +341,9 @@
                     <div class="p-3.5">
                         <span class="font-mono text-[10px] font-semibold uppercase tracking-wide text-[#007D85]">{{ $product->kategori }}</span>
                         <p class="mt-0.5 truncate text-xs font-semibold text-[#142023]">{{ $product->nama }}</p>
-                        <div class="mt-1.5 flex items-center justify-between">
-                            <p class="font-mono text-sm font-bold text-[#142023] tabular-nums">{{ $product->formatted_harga }}</p>
-                            <span class="font-mono text-[11px] font-semibold text-slate-500 tabular-nums">{{ $product->stok }} unit</span>
+                        <div class="mt-1.5 flex items-center justify-between gap-2">
+                            <p class="whitespace-nowrap font-mono text-sm font-bold text-[#142023] tabular-nums">{{ $product->formatted_harga }}</p>
+                            <span class="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold text-slate-500 tabular-nums">{{ $product->stok }} unit</span>
                         </div>
                     </div>
                 </a>

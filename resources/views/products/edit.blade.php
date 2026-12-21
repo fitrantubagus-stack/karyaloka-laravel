@@ -11,7 +11,7 @@
                     </svg>
                     Kembali ke Katalog
                 </a>
-                <h1 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900">Edit Produk</h1>
+                <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900">Edit Produk</h2>
                 <p class="mt-1 font-mono text-xs text-slate-500">
                     #KL-{{ str_pad((string) $product->id, 4, '0', STR_PAD_LEFT) }} &middot; Terakhir diperbarui {{ $product->updated_at->diffForHumans() }}
                 </p>

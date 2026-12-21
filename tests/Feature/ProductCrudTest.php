@@ -27,6 +27,8 @@ class ProductCrudTest extends TestCase
             ->assertSee('Isi Akun Demo')
             ->assertDontSee('HOROLOGY STUDIO')
             ->assertSee('role="tab"', false)
+            ->assertSee('watch-obsidian-shinobi.jpg')
+            ->assertSee('watch-kuromi-charm.jpg')
             ->assertSee('watch-crimson-crow.jpg')
             ->assertSee('watch-emerald-wave.jpg')
             ->assertSee('watch-indigo-mecha.jpg');
@@ -133,6 +135,7 @@ class ProductCrudTest extends TestCase
     {
         Storage::fake('public');
         Storage::disk('public')->put('watch-crimson-crow.jpg', 'fake-image-content');
+        Storage::disk('public')->put('watch-kuromi-charm.jpg', 'fake-kuromi-content');
 
         $user = User::factory()->create();
         $product = Product::create([
@@ -143,13 +146,26 @@ class ProductCrudTest extends TestCase
             'deskripsi' => 'Protected seed image test.',
             'foto' => 'watch-crimson-crow.jpg',
         ]);
+        $kuromi = Product::create([
+            'nama' => 'Seeded Kuromi Watch',
+            'kategori' => 'Limited Collab',
+            'harga' => 3290000,
+            'stok' => 7,
+            'deskripsi' => 'Protected Kuromi seed image test.',
+            'foto' => 'watch-kuromi-charm.jpg',
+        ]);
 
         $this->actingAs($user)
             ->delete("/products/{$product->id}")
             ->assertRedirect('/products');
 
+        $this->actingAs($user)
+            ->delete("/products/{$kuromi->id}")
+            ->assertRedirect('/products');
+
         $this->assertDatabaseCount('products', 0);
         Storage::disk('public')->assertExists('watch-crimson-crow.jpg');
+        Storage::disk('public')->assertExists('watch-kuromi-charm.jpg');
     }
 
     public function test_low_stock_filter_is_preserved_in_search_form_and_filters_accurately(): void

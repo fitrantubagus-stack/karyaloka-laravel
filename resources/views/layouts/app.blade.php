@@ -6,30 +6,30 @@
         ->pluck('total', 'kategori');
 
     $categoryStyles = [
-        'Outerwear' => [
-            'bg' => 'bg-indigo-100/90 text-indigo-700',
-            'active' => 'bg-indigo-600 text-white',
-            'icon' => 'M12 3l3.5 2.5L20 7.5l-1.5 4.5-2.5-.8V20H8v-8.8L5.5 12 4 7.5l4.5-2L12 3z',
-        ],
-        'Tas & Carry' => [
-            'bg' => 'bg-emerald-100/90 text-[#006039]',
-            'active' => 'bg-[#006039] text-white',
-            'icon' => 'M6 8h12l1 12H5L6 8zm3 0V6a3 3 0 016 0v2',
-        ],
-        'Aksesori' => [
+        'Limited Collab' => [
             'bg' => 'bg-amber-100/90 text-[#8A6820]',
             'active' => 'bg-[#A37E2C] text-white',
-            'icon' => 'M12 3l2.6 5.3L20.5 9l-4.2 4.1 1 5.9L12 16.2 6.7 19l1-5.9L3.5 9l5.9-.7L12 3z',
+            'icon' => 'M12 2l2.8 5.6L21 8.5l-4.5 4.4 1.1 6.1L12 16l-5.6 3 1.1-6.1L3 8.5l6.2-.9L12 2z',
         ],
-        'Footwear' => [
+        'Automatic' => [
+            'bg' => 'bg-emerald-100/90 text-[#006039]',
+            'active' => 'bg-[#006039] text-white',
+            'icon' => 'M12 5a7 7 0 100 14 7 7 0 000-14zm0 3v4l2.5 1.5M9.5 2h5M9.5 22h5',
+        ],
+        'Chronograph' => [
+            'bg' => 'bg-indigo-100/90 text-indigo-700',
+            'active' => 'bg-indigo-600 text-white',
+            'icon' => 'M12 6a7 7 0 100 14 7 7 0 000-14zm0 4v3l2 1.5M10 3h4M18 6l1.5-1.5',
+        ],
+        'Diver' => [
+            'bg' => 'bg-teal-100/90 text-teal-700',
+            'active' => 'bg-teal-600 text-white',
+            'icon' => 'M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M12 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9z',
+        ],
+        'Dress Watch' => [
             'bg' => 'bg-rose-100/90 text-rose-700',
             'active' => 'bg-rose-600 text-white',
-            'icon' => 'M4 15.5c2.2 0 3.8-1.5 5-4l2 2.5c1.8 1.5 4.2 2 7 2a2 2 0 012 2v1H4v-3.5z',
-        ],
-        'Essentials' => [
-            'bg' => 'bg-violet-100/90 text-violet-700',
-            'active' => 'bg-violet-600 text-white',
-            'icon' => 'M12 2.5L4.5 6.8v10.4L12 21.5l7.5-4.3V6.8L12 2.5zm0 0v19M4.5 6.8L12 11l7.5-4.2',
+            'icon' => 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4.5V12l3 2',
         ],
     ];
 @endphp
@@ -40,7 +40,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ isset($title) ? $title . ' — KaryaLoka' : 'KaryaLoka — Panel Operator Katalog' }}</title>
+        <title>{{ isset($title) ? $title . ' — KaryaLoka Horology' : 'KaryaLoka Horology — Panel Admin Katalog' }}</title>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

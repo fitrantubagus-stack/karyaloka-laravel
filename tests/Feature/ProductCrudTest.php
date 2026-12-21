@@ -18,31 +18,43 @@ class ProductCrudTest extends TestCase
         $this->get('/products')->assertRedirect('/login');
     }
 
+    public function test_login_page_renders_horology_brand_and_carousel(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Selamat datang')
+            ->assertSee('kembali!')
+            ->assertSee('Isi Akun Demo')
+            ->assertSee('watch-crimson-crow.jpg')
+            ->assertSee('watch-emerald-wave.jpg')
+            ->assertSee('watch-indigo-mecha.jpg');
+    }
+
     public function test_authenticated_user_can_view_search_and_filter_products(): void
     {
         $user = User::factory()->create();
         Product::create([
-            'nama' => 'Jaket Parka Olive',
-            'kategori' => 'Outerwear',
-            'harga' => 649000,
+            'nama' => 'KaryaLoka Karasu Crimson — 40mm',
+            'kategori' => 'Limited Collab',
+            'harga' => 4850000,
             'stok' => 12,
-            'deskripsi' => 'Anti angin',
+            'deskripsi' => 'Seiko NH35 otomatis',
             'foto' => 'noimage.svg',
         ]);
         Product::create([
-            'nama' => 'Dompet Kartu Kulit',
-            'kategori' => 'Aksesori',
-            'harga' => 219000,
+            'nama' => 'KaryaLoka Ryujin Jade — Dress',
+            'kategori' => 'Dress Watch',
+            'harga' => 2450000,
             'stok' => 20,
-            'deskripsi' => 'Kulit nabati',
+            'deskripsi' => 'Kaca safir tipis',
             'foto' => 'noimage.svg',
         ]);
 
         $this->actingAs($user)
-            ->get('/products?q=Parka&kategori=Outerwear')
+            ->get('/products?q=Karasu&kategori=Limited+Collab')
             ->assertOk()
-            ->assertSee('Jaket Parka Olive')
-            ->assertDontSee('Dompet Kartu Kulit');
+            ->assertSee('KaryaLoka Karasu Crimson — 40mm')
+            ->assertDontSee('KaryaLoka Ryujin Jade — Dress');
     }
 
     public function test_user_can_create_update_and_delete_product_with_image_and_rupiah_mask(): void
@@ -51,37 +63,37 @@ class ProductCrudTest extends TestCase
         $user = User::factory()->create();
 
         // Create with formatted Rupiah price & uploaded image (fake file without requiring GD)
-        $file1 = UploadedFile::fake()->create('parka.jpg', 120, 'image/jpeg');
+        $file1 = UploadedFile::fake()->create('mecha-watch.jpg', 120, 'image/jpeg');
         $response = $this->actingAs($user)->post('/products', [
-            'nama' => 'Tas Selempang Harian',
-            'kategori' => 'Tas & Carry',
-            'harga' => '389.000',
+            'nama' => 'KaryaLoka Aegis Mecha Chrono',
+            'kategori' => 'Chronograph',
+            'harga' => '6.890.000',
             'stok' => 15,
-            'deskripsi' => 'Nilon ringan tahan air.',
+            'deskripsi' => 'Baja 316L dan kaca safir.',
             'foto' => $file1,
         ]);
 
         $response->assertRedirect('/products');
         $product = Product::firstOrFail();
-        $this->assertSame(389000, $product->harga);
+        $this->assertSame(6890000, $product->harga);
         $this->assertSame(15, $product->stok);
         Storage::disk('public')->assertExists($product->foto);
         $oldFoto = $product->foto;
 
         // Update with new masked price & replacement image
-        $file2 = UploadedFile::fake()->create('parka-v2.png', 150, 'image/png');
+        $file2 = UploadedFile::fake()->create('mecha-watch-v2.png', 150, 'image/png');
         $this->actingAs($user)->put("/products/{$product->id}", [
-            'nama' => 'Tas Selempang Harian V2',
-            'kategori' => 'Tas & Carry',
-            'harga' => '425.000',
+            'nama' => 'KaryaLoka Aegis Mecha Chrono V2',
+            'kategori' => 'Chronograph',
+            'harga' => '7.150.000',
             'stok' => 8,
-            'deskripsi' => 'Versi terbaru.',
+            'deskripsi' => 'Edisi pembaruan.',
             'foto' => $file2,
         ])->assertRedirect('/products');
 
         $product->refresh();
-        $this->assertSame('Tas Selempang Harian V2', $product->nama);
-        $this->assertSame(425000, $product->harga);
+        $this->assertSame('KaryaLoka Aegis Mecha Chrono V2', $product->nama);
+        $this->assertSame(7150000, $product->harga);
         Storage::disk('public')->assertMissing($oldFoto);
         Storage::disk('public')->assertExists($product->foto);
         $newFoto = $product->foto;
@@ -98,12 +110,12 @@ class ProductCrudTest extends TestCase
     {
         $user = User::factory()->create();
         Product::create([
-            'nama' => 'KaryaLoka Heavyweight Hoodie — Ink Black',
-            'kategori' => 'Essentials',
-            'harga' => 479000,
+            'nama' => 'KaryaLoka × Karasu Crimson Edition — 40mm',
+            'kategori' => 'Limited Collab',
+            'harga' => 4850000,
             'stok' => 4,
-            'deskripsi' => 'Hoodie 420gsm.',
-            'foto' => 'seed-hoodie.jpg',
+            'deskripsi' => 'Seiko NH35 edisi 500 pcs.',
+            'foto' => 'watch-crimson-crow.jpg',
         ]);
 
         $this->actingAs($user)
@@ -112,22 +124,22 @@ class ProductCrudTest extends TestCase
             ->assertSee('Ringkasan Dasbor KaryaLoka')
             ->assertSee('Perhatian Restock:')
             ->assertSee('Katalog Operasional Aktif')
-            ->assertSee('KaryaLoka Heavyweight Hoodie — Ink Black');
+            ->assertSee('KaryaLoka × Karasu Crimson Edition — 40mm');
     }
 
     public function test_deleting_product_with_protected_seed_jpg_does_not_delete_seed_file(): void
     {
         Storage::fake('public');
-        Storage::disk('public')->put('seed-parka.jpg', 'fake-image-content');
+        Storage::disk('public')->put('watch-crimson-crow.jpg', 'fake-image-content');
 
         $user = User::factory()->create();
         $product = Product::create([
-            'nama' => 'Seeded Parka',
-            'kategori' => 'Outerwear',
-            'harga' => 649000,
+            'nama' => 'Seeded Crimson Watch',
+            'kategori' => 'Limited Collab',
+            'harga' => 4850000,
             'stok' => 10,
             'deskripsi' => 'Protected seed image test.',
-            'foto' => 'seed-parka.jpg',
+            'foto' => 'watch-crimson-crow.jpg',
         ]);
 
         $this->actingAs($user)
@@ -135,34 +147,34 @@ class ProductCrudTest extends TestCase
             ->assertRedirect('/products');
 
         $this->assertDatabaseCount('products', 0);
-        Storage::disk('public')->assertExists('seed-parka.jpg');
+        Storage::disk('public')->assertExists('watch-crimson-crow.jpg');
     }
 
     public function test_low_stock_filter_is_preserved_in_search_form_and_filters_accurately(): void
     {
         $user = User::factory()->create();
         Product::create([
-            'nama' => 'Hoodie Stok Rendah',
-            'kategori' => 'Essentials',
-            'harga' => 479000,
+            'nama' => 'Diver Stok Rendah',
+            'kategori' => 'Diver',
+            'harga' => 5490000,
             'stok' => 3,
             'deskripsi' => 'Menipis',
-            'foto' => 'seed-hoodie.jpg',
+            'foto' => 'watch-emerald-wave.jpg',
         ]);
         Product::create([
-            'nama' => 'Hoodie Stok Aman',
-            'kategori' => 'Essentials',
-            'harga' => 479000,
+            'nama' => 'Diver Stok Aman',
+            'kategori' => 'Diver',
+            'harga' => 5490000,
             'stok' => 25,
             'deskripsi' => 'Aman',
-            'foto' => 'seed-hoodie.jpg',
+            'foto' => 'watch-emerald-wave.jpg',
         ]);
 
         $this->actingAs($user)
-            ->get('/products?stok=menipis&q=Hoodie')
+            ->get('/products?stok=menipis&q=Diver')
             ->assertOk()
-            ->assertSee('Hoodie Stok Rendah')
-            ->assertDontSee('Hoodie Stok Aman')
+            ->assertSee('Diver Stok Rendah')
+            ->assertDontSee('Diver Stok Aman')
             ->assertSee('<input type="hidden" name="stok" value="menipis">', false);
     }
 }

@@ -10,11 +10,11 @@ class Product extends Model
     use HasFactory;
 
     public const CATEGORIES = [
-        'Outerwear',
-        'Tas & Carry',
-        'Aksesori',
-        'Footwear',
-        'Essentials',
+        'Limited Collab',
+        'Automatic',
+        'Chronograph',
+        'Diver',
+        'Dress Watch',
     ];
 
     protected $fillable = [

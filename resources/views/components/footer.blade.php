@@ -3,7 +3,7 @@
         <div class="flex items-center gap-2">
             <span class="font-display font-semibold text-[#006039]">KaryaLoka</span>
             <span class="text-[#A37E2C]">·</span>
-            <span>Panel Operator Katalog &amp; Inventaris Produk Lokal</span>
+            <span>Panel Admin Katalog Jam Tangan Kolaborasi Anime</span>
         </div>
         <p class="font-mono text-[11px] text-slate-500">
             &copy; {{ date('Y') }} KaryaLoka · Laravel 12 · Tailwind CSS · Alpine.js

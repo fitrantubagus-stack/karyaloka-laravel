@@ -23,7 +23,7 @@
             x-data="{
                 imageUrl: '{{ asset('storage/noimage.svg') }}',
                 nama: @js(old('nama', '')),
-                kategori: @js(old('kategori', 'Outerwear')),
+                kategori: @js(old('kategori', 'Limited Collab')),
                 harga: @js(old('harga', '')),
                 stok: @js(old('stok', 10)),
                 previewFile(event) {
@@ -52,7 +52,7 @@
                         type="text"
                         x-model="nama"
                         required
-                        placeholder="Contoh: KaryaLoka Field Parka — Olive Slate"
+                        placeholder="Contoh: KaryaLoka × Karasu Crimson Edition — 40mm"
                         class="mt-1.5 block w-full rounded-xl border-slate-300 text-sm text-slate-900 placeholder-slate-500 shadow-none focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
                     />
                     <x-input-error :messages="$errors->get('nama')" class="mt-1.5" />
@@ -90,7 +90,7 @@
                                 x-model="harga"
                                 x-mask:dynamic="$money($input, ',', '.')"
                                 required
-                                placeholder="389.000"
+                                placeholder="4.850.000"
                                 class="block w-full rounded-xl border-slate-300 pl-9 font-mono text-sm text-slate-900 placeholder-slate-500 shadow-none tabular-nums focus:border-[#006039] focus:ring-1 focus:ring-[#006039]"
                             />
                         </div>
@@ -122,7 +122,7 @@
                         id="deskripsi"
                         name="deskripsi"
                         rows="4"
-                        placeholder="Jelaskan bahan, dimensi, atau keunggulan utama produk..."
+                        placeholder="Jelaskan kaliber mesin, material baja 316L, kaca safir, dan nomor edisi kolaborasi..."
                         class="mt-1.5 rounded-xl border-slate-300 focus:border-[#006039] focus:ring-[#006039]"
                     >{{ old('deskripsi') }}</x-text-area>
                     <x-input-error :messages="$errors->get('deskripsi')" class="mt-1.5" />

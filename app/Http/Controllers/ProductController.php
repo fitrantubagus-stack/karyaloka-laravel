@@ -16,6 +16,7 @@ class ProductController extends Controller
         'noimage.svg',
         'watch-cosmic-sorcerer.jpg',
         'watch-kuromi-charm.jpg',
+        'watch-mha-trio.jpg',
         'watch-ninja-fox.jpg',
         'watch-obsidian-shinobi.jpg',
         'watch-sun-pirate.jpg',
